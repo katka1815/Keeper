@@ -203,9 +203,62 @@
 .board.free .area-move-arrows{display:none!important}
 @media(max-width:640px){.board.free{height:auto!important;display:flex}.board.free>.area{position:static;width:auto!important}}
 /* Mřížka z Pořádku: N stejně širokých sloupců, výška oblasti zůstává její. */
-.board.gridded{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));align-items:start;gap:18px}
+.board.gridded{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));align-items:start;gap:18px;position:relative}
 .board.gridded .area{width:auto;min-width:0;max-width:none}
-@media(max-width:640px){.board.gridded{grid-template-columns:minmax(0,1fr)}.board.gridded .area{grid-column:auto!important;width:auto!important}}
+/* Sloupce mřížky jsou samostatné stohy (a.col, v části a.zcol): dlouhá oblast vlevo
+   nebrání, aby vpravo ležely dvě pod sebou. */
+.acol{display:flex;flex-direction:column;gap:18px;min-width:0;min-height:80px;border-radius:var(--r)}
+.zone-body .acol{gap:14px}
+.acol.zover{outline:2px dashed var(--ink);outline-offset:2px}
+.board.gm-stack .area-rz-x{display:none}
+.gseg{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:18px;align-items:start;min-width:0}
+.board.gm-magnet{display:block;position:relative}.board.gm-magnet>.area{position:absolute;margin:0;max-width:none}
+@media(max-width:640px){.board.gm-magnet{height:auto!important;display:flex;flex-direction:column;align-items:stretch}.board.gm-magnet>.area{position:static;width:auto!important}.gseg{display:flex;flex-direction:column}}
+/* Zobrazení: Nástěnka, Časová osa, Seznam, Zapomenuté, Fokus */
+.board.vw{display:block}
+.vw-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.vw-chip{font:inherit;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--c,var(--lineStrong));color:var(--ink);background:var(--panel);cursor:pointer}
+.vw-chip.on{background:var(--c,var(--ink));color:var(--panel);border-color:var(--c,var(--ink))}.vw-chip.on .count{color:inherit;border-color:currentColor;background:transparent}
+.vw-wall{column-width:220px;column-gap:14px}
+.vw-wall .vw-card{break-inside:avoid;margin:0 0 14px}
+.vw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;align-items:start}
+.vw-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vw-media{display:block;background:color-mix(in srgb,var(--c) 18%,var(--panel))}
+.vw-media img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.vw-media.vw-noimg{height:70px;display:flex;align-items:center;justify-content:center;color:var(--c);font-size:13px;font-weight:600;text-decoration:none;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-cb{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.vw-cb .lk-title{font-weight:500;overflow-wrap:anywhere}
+.vw-meta{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-meta i,.vw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+.vw-h{font-size:14px;margin:18px 0 8px;color:var(--ink);font-weight:600}.vw-h:first-child{margin-top:0}
+.vw-table{overflow-x:auto}.vw-table table{width:100%;border-collapse:collapse;font-size:13.5px}
+.vw-table th,.vw-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.vw-table td:first-child{white-space:normal;min-width:200px}.vw-table th .linkbtn{font-weight:600;color:var(--muted);padding:0}
+#forgotEl{margin:0 var(--pad) 4px;padding:10px 12px;border:1px dashed var(--lineStrong);border-radius:var(--r)}
+.vw-fh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.vw-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.vw-fgrid .vw-media img{max-height:110px}
+.vw-modal{position:fixed;inset:0;z-index:220;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.vw-focus{background:var(--paper,var(--panel));border-radius:var(--r);width:min(1200px,100%);padding:14px 18px 20px}
+.vw-focus .vw-fh2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.vw-focus h2{margin:0;font-size:20px;color:var(--c)}
+body.vw-lock{overflow:hidden}
+.board.focus-on .area-name{cursor:zoom-in}
+/* okno Zobrazení s náhledy */
+.vp-pop{position:fixed;z-index:210;width:min(660px,calc(100vw - 16px));max-height:calc(100vh - 80px);overflow:auto;background:var(--panel);border:1px solid var(--lineStrong);border-radius:var(--r);padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.18);display:none}
+.vp-pop h4{margin:4px 2px 8px;font-size:13px;color:var(--muted);font-weight:600}.vp-pop h4:not(:first-child){margin-top:14px}
+.vp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.vp-tile{font:inherit;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;color:var(--ink)}
+.vp-tile:hover{border-color:var(--lineStrong)}.vp-tile.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.vp-tile b{font-size:13px}.vp-tile span{font-size:11.5px;color:var(--muted);line-height:1.35}
+.vp-mini{height:66px;border-radius:5px;padding:4px;background:color-mix(in srgb,var(--line) 55%,var(--panel));overflow:hidden;position:relative;display:grid;gap:3px;align-items:start;align-content:start}
+.vp-b{display:block;border-radius:2px;background:color-mix(in srgb,var(--c) 22%,var(--panel));border-left:3px solid var(--c);min-height:6px}
+.vp-k{display:block;border-radius:3px;background:color-mix(in srgb,var(--c) 45%,var(--panel));margin-bottom:3px;break-inside:avoid}
+.vp-hole{display:block;border:1px dashed #d98c8c;border-radius:2px}
+.vp-cols{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.vp-cols button{font:inherit;min-width:30px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}.vp-cols button.on{border-color:var(--ink);font-weight:600}
+.vp-chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:6px 2px;cursor:pointer}
+.vp-note{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.board.gridded:hover>.zrz-in::after{opacity:.35}
+@media(max-width:640px){.board.gridded{grid-template-columns:minmax(0,1fr)!important}.board.gridded .area{grid-column:auto!important;width:auto!important}}
 /* Části desky: poloviny/třetiny/čtvrtiny, v každé volně nebo stejně široké sloupce. */
 .board.zoned{display:grid;grid-template-columns:repeat(var(--zn),minmax(0,1fr));gap:14px;align-items:stretch}
 .zone{min-width:0;display:flex;flex-direction:column;border:1px dashed var(--lineStrong);border-radius:var(--r);padding:8px 10px 12px;background:transparent}
@@ -293,7 +346,10 @@ section:hover>.sec-rz-x,section:hover>.sec-rz-y{opacity:1;background:var(--lineS
 @media(max-width:640px){.area{resize:none;width:auto;flex:1 1 100%;height:auto!important;overflow:visible}}
 #hiddenBar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 28px 0}
 #boardBar{display:none;justify-content:flex-end;gap:8px;padding:14px 28px 0}
-.area.collapsed .links,.area.collapsed .add{display:none}
+.area.collapsed .links,.area.collapsed .add,.area.collapsed .add-row{display:none}
+.add-row{display:flex;gap:6px}.add-row .add{flex:1 1 auto}.add-row .add-img{flex:0 0 auto;width:auto;padding:9px 12px}
+.link.lk-img{flex-direction:column;align-items:stretch;gap:4px}.link.lk-img img{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:4px}
+.lk-imgfoot{display:flex;align-items:center;gap:6px;min-width:0}.lk-imgfoot .lk-title{flex:1;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .area.collapsed .area-head{border-bottom:0;margin-bottom:-16px;padding-bottom:16px}
 .area-head .caret{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:0 2px}
 #hiddenBar.side{position:fixed;right:8px;top:88px;flex-direction:column;max-height:74vh;overflow:auto;padding:8px;z-index:40;max-width:190px;background:transparent}
@@ -440,7 +496,7 @@ const DICT={
   search:"Hledat ve všem…",onlyBroken:"jen rozbité",quotesBtn:"✎ citáty",myQuotes:"Moje citáty",bulkPh:"Vlož citáty, každý na svůj řádek…",
   bulkAuthor:"Autor (volitelně, pro celý seznam)",addQuotes:"Přidat citáty",noQuotes:"Zatím žádné citáty.",
   blocksTitle:"Cíle a období",addBlock:"+ Nový blok",want:"Chci zvládnout",doing:"Probíhá",toDoing:"Začít (do Probíhá)",toWant:"Zpět do Chci",done:"Hotovo",addGoal:"+ Přidat cíl",addDone:"+ Přidat splněné",clearDone:"vyčistit",
-  inbox:"Ke zpracování",ixList:"Seznam",ixGrid:"Mřížka",ixSort:"Roztřídit",ixDel:"Smazat",ixPrev:"← Zpět",ixNext:"Další →",ixSortEnd:"Konec",ixSortDone:"Hotovo, všechno roztříděné.",ixSortKeys:"Klávesy: 1–9 zařadit do oblasti, U mezi úkoly, Enter další, ← zpět, Delete smazat, Esc konec.",ixPasting:"Ukládám obrázek…",ixPasted:"Uloženo do Ke zpracování",ixPasteErr:"Nepovedlo se uložit:",file:"Zařadit",toTasks:"Mezi úkoly",toArea:"Do oblasti",toAreaPick:"Vyber oblast:",newArea:"Nová oblast",createArea:"+ Vytvořit oblast",addLink:"+ Přidat odkaz",addItem:"+ Přidat položku",emptyArea:"Zatím prázdné",
+  inbox:"Ke zpracování",ixList:"Seznam",ixGrid:"Mřížka",ixSort:"Roztřídit",ixDel:"Smazat",ixPrev:"← Zpět",ixNext:"Další →",ixSortEnd:"Konec",ixSortDone:"Hotovo, všechno roztříděné.",ixSortKeys:"Klávesy: 1–9 zařadit do oblasti, U mezi úkoly, Enter další, ← zpět, Delete smazat, Esc konec.",ixPasting:"Ukládám obrázek…",ixPasted:"Uloženo do Ke zpracování",ixPasteErr:"Nepovedlo se uložit:",file:"Zařadit",toTasks:"Mezi úkoly",toArea:"Do oblasti",toAreaPick:"Vyber oblast:",newArea:"Nová oblast",createArea:"+ Vytvořit oblast",addLink:"+ Přidat odkaz",addAny:"+ Přidat",addImg:"Přidat obrázek",pAny:"Vlož odkaz nebo napiš poznámku. Obrázek přidáš tlačítkem 🖼 nebo ho do oblasti přetáhni.",imgErr:"Obrázek se nepodařilo nahrát:",imgUp:"Nahrávám obrázek…",addItem:"+ Přidat položku",emptyArea:"Zatím prázdné",
   tasks:"Úkoly a poznámky",addTask:"+ Přidat úkol",sortDue:"Seřadit dle termínu",sortManual:"Ruční pořadí",dailyNote:"Hotové úkoly v 6:00:",move:"přesunout do hotových",del:"smazat",applyNow:"udělat teď",
   quickTaskPh:"Rychlý úkol…",watchDates:"Termíny",watchTickets:"Vstupenky",watchCalHere:"Do kalendáře tady",watchCalGoogle:"Do Google kalendáře",watchCalOk:"Vloženo do kalendáře.",watchCalPin:"Nejdřív si otevři panel Kalendář a odemkni ho PINem.",watchCalErr:"Vložit do kalendáře se nepovedlo.",watchAllDay:"celý den",watchBtn:"Hlídač",watchTitle:"Hlídač stránek",watchNew:"Nové hlídání",watchOutsourced:"Tohle je outsourced služba přes Cloudflare, takže odkaz bude jim známý.",watchName:"Název (pro tebe)",watchPhrase:"Co hledat",watchUrls:"Kde hledat — jedna adresa na řádek",watchUrlsShort:"adres",watchEvery:"Jak často",watchDaily:"denně",watchWeekly:"týdně",watchMonthly:"měsíčně",watchDeep:"Hledat i o úroveň hlouběji",watchDeepShort:"do hloubky",watchAdd:"+ Přidat hlídání",watchEmpty:"Zatím nic nehlídáš.",watchRunNow:"Zkontrolovat teď",watchChecking:"Kontroluju…",watchPause:"Pozastavit",watchResume:"Spustit",watchDelAsk:"Smazat tohle hlídání?",watchLast:"Naposled",watchNever:"zatím nikdy",watchPages:"stránek",watchHitsTitle:"Nálezy k potvrzení",watchAsk:"Tohle jsi hledala?",watchYes:"Ano, je to ono",watchNo:"Ne, to není ono",watchAfter:"Po potvrzení",watchSleep:"pozastavit hlídání",watchDelete:"smazat hlídání",watchKeep:"hlídat dál",faqMore:"Podrobně",resizeReset:"Táhni za kraj nebo roh; dvojklik na roh vrátí původní velikost",areaMenu:"Možnosti",tabColor:"Barva záložky",bodyColor:"Barva těla",clearColors:"Zrušit barvy",watchEditBtn:"Upravit",watchSave:"Uložit změny",watchCancel:"Zrušit",watchEditTitle:"Úprava hlídání",watchFromLink:"Hlídat, jestli to někde hrají",watchAlready:"Tohle už se hlídá — otevřít Hlídač",watchMadeFromLink:"Založeno hlídání „{p}“. Kouká se na adresu té položky, jednou týdně. V Hlídači si můžeš upravit frázi, přidat další adresy nebo změnit interval.",watchLinkArea:"Prolinkovat s oblastí",watchLinkNone:"— nepropojovat —",watchLinked:"Napojeno na oblast",watchLinkedNote:"Termín, který vybereš, se zapíše do popisku téhle položky a po termínu se položka sama smaže do Koše.",watchLinkNoMatch:"V oblasti {a} jsem nenašel položku, jejíž název by odpovídal hlídání.",watchNoteStamp:"Hraje se {d}",watchStamped:"Termín zapsán do oblasti.",watchSrcArea:"Hlídač: výchozí zdroj adres",watchSrcNone:"— žádná —",watchEmail:"Hlídač: e-mail pro upozornění",watchNoneFound:"Nic nenašel.",watchFoundOne:"Našel! Podívej se nahoru.",watchNeedPhrase:"Vyplň co hledat a aspoň jednu adresu.",watchQuiet:"Upozornění nejsou nastavená — nálezy uvidíš jen tady v panelu.",lendBtn:"Věci",moneyBtn:"Peníze",lendTitle:"Půjčené věci",lendOut:"Půjčeno ode mě",lendIn:"Půjčeno mně",lendWhoOut:"Komu",lendWhoIn:"Od koho",lendItem:"Co (kniha, věc…)",lendAdd:"+ Přidat",lendReturned:"Vráceno",lendEmpty:"Zatím nic.",lendDelAsk:"Smazat tento záznam?",
   moneyTitle:"Půjčené peníze",moneyBase:"Měna souhrnu",moneyRates:"kurzy k",moneyNoRates:"kurzy se nepodařilo načíst",moneyWho:"Jméno",moneyAmount:"Částka",moneyLent:"půjčeno ode mě (dluží mi)",moneyBorrowed:"půjčeno mně (dlužím)",moneyNote:"Poznámka (volitelně)",moneyAdd:"+ Přidat",moneySettle:"Vyrovnáno",moneyDelAsk:"Smazat tento záznam?",moneyEmpty:"Zatím žádné záznamy.",moneyOwesYou:"dluží ti",moneyYouOwe:"dlužíš",moneyEven:"vyrovnáno",
@@ -462,7 +518,7 @@ const DICT={
   search:"Search everything…",onlyBroken:"broken only",quotesBtn:"✎ quotes",myQuotes:"My quotes",bulkPh:"Paste quotes, one per line…",
   bulkAuthor:"Author (optional, for whole list)",addQuotes:"Add quotes",noQuotes:"No quotes yet.",
   blocksTitle:"Goals & periods",addBlock:"+ New block",want:"Want to do",doing:"Doing",toDoing:"Start (to Doing)",toWant:"Back to Want",done:"Done",addGoal:"+ Add goal",addDone:"+ Add done",clearDone:"clear",
-  inbox:"To process",ixList:"List",ixGrid:"Grid",ixSort:"Sort",ixDel:"Delete",ixPrev:"← Back",ixNext:"Next →",ixSortEnd:"Done",ixSortDone:"Done, everything is sorted.",ixSortKeys:"Keys: 1–9 file into area, U to tasks, Enter next, ← back, Delete delete, Esc stop.",ixPasting:"Saving image…",ixPasted:"Saved to To process",ixPasteErr:"Could not save:",file:"File",toTasks:"To tasks",toArea:"To area",toAreaPick:"Pick an area:",newArea:"New area",createArea:"+ Create area",addLink:"+ Add link",addItem:"+ Add item",emptyArea:"Empty",
+  inbox:"To process",ixList:"List",ixGrid:"Grid",ixSort:"Sort",ixDel:"Delete",ixPrev:"← Back",ixNext:"Next →",ixSortEnd:"Done",ixSortDone:"Done, everything is sorted.",ixSortKeys:"Keys: 1–9 file into area, U to tasks, Enter next, ← back, Delete delete, Esc stop.",ixPasting:"Saving image…",ixPasted:"Saved to To process",ixPasteErr:"Could not save:",file:"File",toTasks:"To tasks",toArea:"To area",toAreaPick:"Pick an area:",newArea:"New area",createArea:"+ Create area",addLink:"+ Add link",addAny:"+ Add",addImg:"Add image",pAny:"Paste a link or write a note. Add an image with the 🖼 button or drag it into the area.",imgErr:"Could not upload the image:",imgUp:"Uploading image…",addItem:"+ Add item",emptyArea:"Empty",
   tasks:"Tasks & notes",addTask:"+ Add task",sortDue:"Sort by deadline",sortManual:"Manual order",dailyNote:"Done tasks at 6:00:",move:"move to done",del:"delete",applyNow:"do now",
   quickTaskPh:"Quick task…",watchDates:"Dates",watchTickets:"Tickets",watchCalHere:"Add to calendar here",watchCalGoogle:"Add to Google Calendar",watchCalOk:"Added to your calendar.",watchCalPin:"Open the Calendar panel and unlock it with your PIN first.",watchCalErr:"Could not add it to the calendar.",watchAllDay:"all day",watchBtn:"Watcher",watchTitle:"Page watcher",watchNew:"New watch",watchOutsourced:"This is an outsourced service via Cloudflare, so the link will be known to them.",watchName:"Name (for you)",watchPhrase:"What to look for",watchUrls:"Where to look — one address per line",watchUrlsShort:"addresses",watchEvery:"How often",watchDaily:"daily",watchWeekly:"weekly",watchMonthly:"monthly",watchDeep:"Also look one level deeper",watchDeepShort:"deep",watchAdd:"+ Add watch",watchEmpty:"Nothing watched yet.",watchRunNow:"Check now",watchChecking:"Checking…",watchPause:"Pause",watchResume:"Resume",watchDelAsk:"Delete this watch?",watchLast:"Last run",watchNever:"never yet",watchPages:"pages",watchHitsTitle:"Findings to confirm",watchAsk:"Is this what you were looking for?",watchYes:"Yes, that is it",watchNo:"No, not this",watchAfter:"After confirming",watchSleep:"pause the watch",watchDelete:"delete the watch",watchKeep:"keep watching",faqMore:"In detail",resizeReset:"Drag an edge or the corner; double-click the corner to reset",areaMenu:"Options",tabColor:"Tab colour",bodyColor:"Body colour",clearColors:"Clear colours",watchEditBtn:"Edit",watchSave:"Save changes",watchCancel:"Cancel",watchEditTitle:"Editing a watch",watchFromLink:"Watch for performances",watchAlready:"Already watched — open the Watcher",watchMadeFromLink:"Created the watch \u201e{p}\u201c. It looks at this item's address once a week. In the Watcher you can edit the phrase, add more addresses or change the interval.",watchLinkArea:"Link to an area",watchLinkNone:"— don't link —",watchLinked:"Linked to area",watchLinkedNote:"The date you pick is written into this item's note, and the item deletes itself to the Trash once the date has passed.",watchLinkNoMatch:"No item in {a} has a name matching this watch.",watchNoteStamp:"Playing {d}",watchStamped:"Date written into the area.",watchSrcArea:"Watcher: default source of addresses",watchSrcNone:"— none —",watchEmail:"Watcher: e-mail for alerts",watchNoneFound:"Found nothing.",watchFoundOne:"Found something! See above.",watchNeedPhrase:"Fill in what to look for and at least one address.",watchQuiet:"Alerts are not configured — findings will only show up here in the panel.",lendBtn:"Items",moneyBtn:"Money",lendTitle:"Borrowed & lent items",lendOut:"Lent by me",lendIn:"Lent to me",lendWhoOut:"To whom",lendWhoIn:"From whom",lendItem:"What (book, item…)",lendAdd:"+ Add",lendReturned:"Returned",lendEmpty:"Nothing yet.",lendDelAsk:"Delete this record?",
   moneyTitle:"Money owed",moneyBase:"Summary currency",moneyRates:"rates as of",moneyNoRates:"couldn't load rates",moneyWho:"Name",moneyAmount:"Amount",moneyLent:"I lent (they owe me)",moneyBorrowed:"I borrowed (I owe)",moneyNote:"Note (optional)",moneyAdd:"+ Add",moneySettle:"Settled",moneyDelAsk:"Delete this record?",moneyEmpty:"No records yet.",moneyOwesYou:"owes you",moneyYouOwe:"you owe",moneyEven:"even",
@@ -528,8 +584,11 @@ const inboxKnown=new Set();
 function noteInbox(){(state.inbox||[]).forEach(i=>inboxKnown.add(i.id));}
 function mergeInbox(server){const fresh=(server||[]).filter(i=>i&&!inboxKnown.has(i.id));fresh.forEach(i=>inboxKnown.add(i.id));if(fresh.length)state.inbox=fresh.concat(state.inbox);return fresh.length;}
 function stateBody(){noteInbox();return JSON.stringify({...state,inboxKnown:[...inboxKnown]});}
-function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{const body=stateBody();lastBoardStr=JSON.stringify(state.board);api("/api/state",{method:"PUT",body}).finally(()=>{saveTimer=null;});},400);}
-function saveNow(){clearTimeout(saveTimer);saveTimer=null;const body=stateBody();lastBoardStr=JSON.stringify(state.board);return api("/api/state",{method:"PUT",body});}
+// Datum přidání odkazu (Časová osa). Odkazy z doby před touto funkcí dostanou 0 = „bez data“.
+function stampAdded(){const s=state.board&&state.board.settings;if(!s)return;const now=s.addedMig?Date.now():0;
+  (state.board.areas||[]).forEach(a=>(a.links||[]).forEach(l=>{if(l.added===undefined)l.added=now;}));s.addedMig=1;}
+function save(){stampAdded();clearTimeout(saveTimer);saveTimer=setTimeout(()=>{const body=stateBody();lastBoardStr=JSON.stringify(state.board);api("/api/state",{method:"PUT",body}).finally(()=>{saveTimer=null;});},400);}
+function saveNow(){stampAdded();clearTimeout(saveTimer);saveTimer=null;const body=stateBody();lastBoardStr=JSON.stringify(state.board);return api("/api/state",{method:"PUT",body});}
 const tz=()=>state.board.settings.tz||"Europe/Prague";
 
 /* ---------- kurzy měn + půjčování ---------- */
@@ -647,7 +706,7 @@ function syncDoneHeights(){
    po jedné věci a klávesa 1–9 ji zařadí do očíslované oblasti. */
 let ixSort=null,ixPick=null,ixDupMap=new Map(),pvT=null;const ixPv={};
 // Náhled dorazí později; překreslí se, až nikdo nepíše do políčka.
-function pvRerender(){clearTimeout(pvT);pvT=setTimeout(()=>{const ae=document.activeElement;if(editing||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.id!=="search")){pvRerender();return;}renderInbox();if(state.board.areas.some(a=>a.view==="cards"))renderAreas();},300);}
+function pvRerender(){clearTimeout(pvT);pvT=setTimeout(()=>{const ae=document.activeElement;if(editing||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.id!=="search")){pvRerender();return;}renderInbox();if(state.board.areas.some(a=>a.view==="cards")||viewMode()!=="board"||state.board.settings.forgotten)renderAreas();renderFocus();},300);}
 function ixIsImg(it){return !!(it.type==="image"&&it.img);}
 function ixIsLink(it){return ixIsImg(it)||it.type==="link"||!!it.url;}
 function ixPreview(url){if(!url||!/^https?:/i.test(url))return null;if(ixPv[url])return ixPv[url];
@@ -728,11 +787,31 @@ document.addEventListener("keydown",e=>{if(!ixSort||e.ctrlKey||e.metaKey||e.altK
    a WebP do ~300 kB, stejně jako v rozšíření, a uloží se do Ke zpracování.
    Obrázek se bere i s kurzorem v políčku; text jen mimo políčka, adresa jako
    odkaz, cokoli jiného jako poznámka. */
-async function ixShrink(blob,max=1600){const bmp=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+async function ixShrink(blob,max=1600){const out=await shrinkBlob(blob,max);
+  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(out);});}
+async function shrinkBlob(blob,max=1600){const bmp=await createImageBitmap(blob);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
   const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   const toBlob=(type,q)=>new Promise(r=>c.toBlob(r,type,q));let out;
   for(const q of [0.82,0.7,0.55,0.4]){out=await toBlob("image/webp",q);if(!out||out.type!=="image/webp")out=await toBlob("image/jpeg",q);if(out&&out.size<300*1024)break;}
-  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(out);});}
+  return out;}
+/* Přidání do oblasti bez volby typu: adresa = odkaz, obrázek = obrázek (/api/img/<id>),
+   cokoli jiného = poznámka (položka bez adresy). Text s adresou uvnitř = odkaz se zbytkem jako názvem. */
+function itemFrom(t){t=(t||"").trim();if(!t)return null;const it={id:uid(),title:"",url:"",note:"",status:"unknown",lastChecked:null,code:0};
+  if(!/\s/.test(t)&&/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(t)){it.url=normUrl(t);it.title=host(it.url);return it;}
+  const m=t.match(/https?:\/\/\S+/i);if(m){it.url=m[0];it.title=t.replace(m[0],"").trim()||host(m[0]);return it;}
+  it.title=t;return it;}
+function addAny(a,txt){const it=itemFrom(txt);if(!a||!it)return;
+  if(it.url){const d=dupOf(it.url);if(d&&!confirm(lbT().dupAsk.replace("{a}",d.name)))return;}
+  a.links.push(it);save();render();
+  // název odkazu se doplní z náhledu stránky, pokud ho mezitím nikdo nepřepsal
+  if(it.url&&!a.private&&it.title===host(it.url))fetch("/api/preview?url="+encodeURIComponent(it.url)).then(r=>r.json()).then(p=>{if(p&&p.title&&it.title===host(it.url)){it.title=p.title.slice(0,200);save();render();}}).catch(()=>{});}
+async function addImages(a,files){files=files.filter(f=>f&&/^image\//.test(f.type));if(!a||!files.length)return;
+  for(const f of files){toast(L.imgUp);
+    try{const blob=await shrinkBlob(f);let body=new Uint8Array(await blob.arrayBuffer());const h={"content-type":blob.type};
+      if(e2e&&lkInfo&&lkInfo.keys&&lkInfo.keys.pub){body=await e2eSealBytes(lkInfo.keys.pub,body);h["x-rz-enc"]="1";}
+      const id="img-"+lkRand(8),r=await fetch("/api/img/"+id,{method:"PUT",headers:h,body});if(!r.ok)throw new Error("HTTP "+r.status);
+      a.links.push({id:uid(),title:(f.name||"").replace(/\.[a-z0-9]+$/i,""),url:location.origin+"/api/img/"+id,note:"",status:"unknown",lastChecked:null,code:0});save();render();}
+    catch(err){toast(L.imgErr+" "+(err.message||err));}}}
 async function ixCapture(payload){
   if(e2e&&payload.image&&lkInfo&&lkInfo.keys&&lkInfo.keys.pub){const m=String(payload.image).match(/^data:(image\/[a-z]+);base64,(.+)$/);
     if(m){const sealed=await e2eSealBytes(lkInfo.keys.pub,Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0)));let b="";for(let i=0;i<sealed.length;i+=0x8000)b+=String.fromCharCode.apply(null,sealed.subarray(i,i+0x8000));
@@ -747,8 +826,11 @@ document.addEventListener("paste",async e=>{const items=[...(e.clipboardData?e.c
 
 function renderAreas(){
   const visible=state.board.areas.filter(a=>!a.hidden), hiddenAreas=state.board.areas.filter(a=>a.hidden);
-  const zoned=zonesOn(),free=!zoned&&!!state.board.settings.areaFree,unified=!zoned&&!!state.board.settings.gridUnified,cols=zoned||free||unified?0:(state.board.settings.areaCols||0);$("boardEl").className="board"+(zoned?" zoned":free?" free":unified?" unified":"")+(cols?" gridded":"");$("boardEl").style.setProperty("--cols",cols||1);
-  const areaHtml=(a,ai,zfree)=>{
+  const vm=viewMode(),gm=gridMode(),onBoard=vm==="board",zoned=onBoard&&zonesOn(),free=onBoard&&!zoned&&!!state.board.settings.areaFree,unified=onBoard&&!zoned&&!!state.board.settings.gridUnified,cols=!onBoard||zoned||free||unified?0:(state.board.settings.areaCols||0),magnet=cols&&gm==="magnet",bdEl=$("boardEl");
+  bdEl.className="board"+(!onBoard?" vw vwm-"+vm:zoned?" zoned":free?" free":unified?" unified":"")+(cols&&!magnet?" gridded gm-"+gm:"")+(magnet?" gm-magnet":"")+(onBoard&&state.board.settings.areaFocus!==false?" focus-on":"");bdEl.style.setProperty("--cols",cols||1);
+  bdEl.style.gridTemplateColumns="";bdEl.style.gridTemplateRows="";if(!free)bdEl.style.height="";
+  if(!onBoard){bdEl.innerHTML=viewHtml(vm,visible);renderHiddenBar(hiddenAreas);applySecSizes();boardBarRender(visible,false);renderForgot(visible);vwObserve(bdEl);return;}
+  const areaHtml=(a,ai,zfree,xs="")=>{
     const isText=a.type==="text";
     const items=useSorted(a).map(l=>{
       if(isText){const k="txt:"+a.id+":"+l.id;if(!matches(l))return"";const textHtml=editing===k?inp(k,l.text):`<span class="t" style="font-size:14px">${esc(l.text)}</span>`;return `<div class="item"><div style="flex:1;min-width:0">${textHtml}${l.note?`<div class="note">${esc(l.note)}</div>`:""}${libArtHint(l)}</div><button class="icon" data-act="edit-txt" data-area="${a.id}" data-id="${l.id}" title="${L.editTxt}">✎</button><button class="icon" data-act="note-txt" data-area="${a.id}" data-id="${l.id}" title="${L.fNote}">📝</button><button class="icon danger" data-act="del-link" data-area="${a.id}" data-id="${l.id}">×</button></div>`;}
@@ -756,6 +838,7 @@ function renderAreas(){
       // položka bez adresy (poznámka zařazená do oblasti odkazů) je jen text
       if(!l.url)return `<div class="link nourl" draggable="true" data-id="${l.id}" data-area="${a.id}"><div class="fav">✎</div><div style="flex:1;min-width:0"><span class="lk-title" style="white-space:pre-wrap">${esc(l.title||"")}</span>${l.note?`<div class="note">${esc(l.note)}</div>`:""}</div><div class="lk-tools"><button class="icon" data-act="link-up" data-area="${a.id}" data-id="${l.id}">▲</button><button class="icon" data-act="link-down" data-area="${a.id}" data-id="${l.id}">▼</button><button class="icon" data-act="edit-link" data-area="${a.id}" data-id="${l.id}">✎</button><button class="icon danger" data-act="del-link" data-area="${a.id}" data-id="${l.id}">×</button></div></div>`;
       const h=host(l.url),letter=(h[0]||"?").toUpperCase();
+      if(isImgUrl(l.url)&&a.view!=="cards")return `<div class="link lk-img" draggable="true" data-id="${l.id}" data-area="${a.id}"><a class="lib-media" href="${esc(l.url)}" target="_blank" rel="noreferrer"><img src="${esc(l.url)}" alt="${esc(l.title||"")}" loading="lazy"/></a><div class="lk-imgfoot"><span class="lk-title">${esc(l.title||"")}</span><div class="lk-tools"><button class="icon" data-act="link-up" data-area="${a.id}" data-id="${l.id}">▲</button><button class="icon" data-act="link-down" data-area="${a.id}" data-id="${l.id}">▼</button><button class="icon" data-act="edit-link" data-area="${a.id}" data-id="${l.id}">✎</button><button class="icon danger" data-act="del-link" data-area="${a.id}" data-id="${l.id}">×</button></div></div>${l.note?`<div class="note">${esc(l.note)}</div>`:""}</div>`;
       const tools=`${a.private?"":libReadBtn(l)}${a.private?"":(()=>{const w=watchForLink(a.id,l);return `<button class="icon${w?" good":""}" data-act="watch-from-link" data-area="${a.id}" data-id="${l.id}" title="${w?esc(L.watchAlready):esc(L.watchFromLink+" "+L.watchOutsourced)}">👁</button>`;})()}<button class="icon" data-act="link-up" data-area="${a.id}" data-id="${l.id}" ${0?'':''}>▲</button><button class="icon" data-act="link-down" data-area="${a.id}" data-id="${l.id}">▼</button><button class="icon" data-act="edit-link" data-area="${a.id}" data-id="${l.id}">✎</button><button class="icon danger" data-act="del-link" data-area="${a.id}" data-id="${l.id}">×</button>`;
       if(a.view==="cards")return libCard(a,l,tools);
       return `<div class="link" draggable="true" data-id="${l.id}" data-area="${a.id}"><div class="fav" style="border-color:${ring(l.status)}">${a.private?esc(letter):`<img src="/api/favicon?d=${encodeURIComponent(h)}" onerror="this.replaceWith(document.createTextNode('${letter}'))"/>`}</div>
@@ -768,21 +851,34 @@ function renderAreas(){
     // se po nasazení nic samo nepřebarví.
     const bodyBg=a.bodyColor&&!lookDark()?`background-image:linear-gradient(180deg,${safeTint(a.bodyColor)},var(--panel));`:"";
     const headBg=a.color||look().tabPal?`background-image:linear-gradient(180deg,${acol}22,transparent)`:"";
-    const sized=!unified;const szStyle=(sized?`${(a.w&&!cols)?`width:${a.w}px;`:""}${(a.h&&!collapsed)?`height:${a.h}px;`:""}${cols&&a.span?gridW(a.span,cols):""}`:"")+(free?`left:${a.fx||0}px;top:${a.fy||0}px;z-index:${a.fz||1};`:"")+(zfree?`left:${a.zx||0}px;top:${a.zy||0}px;z-index:${a.fz||1};`:"");
-    return `<section class="area${collapsed?" collapsed":""}" data-area-id="${a.id}" style="border-left:5px solid ${acol};${bodyBg}${szStyle}"><div class="area-head" style="${headBg}"><div style="display:flex;align-items:center;gap:4px;min-width:0"><span class="areagrip" draggable="true" data-areagrip="${a.id}" title="↕">⠿</span><button class="caret" data-act="toggle-area" data-id="${a.id}">${collapsed?'▸':'▾'}</button><h2 class="area-name" style="color:${lookDark()?"var(--ink)":readableInk(acol)}">${esc(a.name)}<span class="count">${a.links.length}</span><span class="ty">${isText?L.optText.split(" ")[0]:L.optLinks}</span></h2></div>
-      <div class="tools"><span class="area-move-arrows"><button class="icon" data-act="area-left" data-id="${a.id}" ${ai===0?"disabled":""}>◀</button><button class="icon" data-act="area-right" data-id="${a.id}" ${ai===visible.length-1?"disabled":""}>▶</button></span><button class="icon" data-act="area-menu" data-id="${a.id}" title="${esc(L.areaMenu)}">⋯</button></div></div>
+    const sk=stackOf(a),sized=!unified;const szStyle=(sized?`${(a.w&&!cols)?`width:${a.w}px;`:""}${(a.h&&!collapsed)?`height:${a.h}px;`:""}${cols&&gm==="rows"&&a.span>1?`grid-column:span ${Math.min(cols,Math.round(a.span))};`:""}`:"")+xs+(free?`left:${a.fx||0}px;top:${a.fy||0}px;z-index:${a.fz||1};`:"")+(zfree?`left:${a.zx||0}px;top:${a.zy||0}px;z-index:${a.fz||1};`:"");
+    return `<section class="area${collapsed?" collapsed":""}" data-area-id="${a.id}" style="border-left:5px solid ${acol};${bodyBg}${szStyle}"><div class="area-head" style="${headBg}"><div style="display:flex;align-items:center;gap:4px;min-width:0"><span class="areagrip" draggable="true" data-areagrip="${a.id}" title="↕">⠿</span><button class="caret" data-act="toggle-area" data-id="${a.id}">${collapsed?'▸':'▾'}</button><h2 class="area-name" style="color:${lookDark()?"var(--ink)":readableInk(acol)}">${esc(a.name)}<span class="count">${a.links.length}</span>${isText?`<span class="ty">${L.optText.split(" ")[0]}</span>`:""}</h2></div>
+      <div class="tools"><span class="area-move-arrows"><button class="icon" data-act="area-left" data-id="${a.id}" ${(sk?(a[sk.key]||0)<=0:ai===0)?"disabled":""}>◀</button><button class="icon" data-act="area-right" data-id="${a.id}" ${(sk?(a[sk.key]||0)>=sk.n-1:ai===visible.length-1)?"disabled":""}>▶</button></span><button class="icon" data-act="area-menu" data-id="${a.id}" title="${esc(L.areaMenu)}">⋯</button></div></div>
       <div class="links${a.view==="cards"&&!isText?" lib-cards":""}">${items||`<div class="empty">${L.emptyArea}</div>`}</div>
-      <button class="add" data-act="add-link" data-id="${a.id}">${isText?L.addItem:L.addLink}</button><div class="area-rz-x" data-rz="${a.id}" data-axis="x"></div><div class="area-rz-y" data-rz="${a.id}" data-axis="y"></div><div class="area-rz" data-rz="${a.id}" data-axis="both" title="${L.resize||""}"></div></section>`;
+      ${isText?`<button class="add" data-act="add-link" data-id="${a.id}">${L.addItem}</button>`:`<div class="add-row"><button class="add" data-act="add-link" data-id="${a.id}">${L.addAny}</button><button class="add add-img" data-act="add-img" data-id="${a.id}" title="${esc(L.addImg)}" aria-label="${esc(L.addImg)}">🖼</button></div>`}<div class="area-rz-x" data-rz="${a.id}" data-axis="x"></div><div class="area-rz-y" data-rz="${a.id}" data-axis="y"></div><div class="area-rz" data-rz="${a.id}" data-axis="both" title="${L.resize||""}"></div></section>`;
   };
+  const newBox=`<section class="area" style="border-style:dashed;background:transparent"><div class="area-head"><h2 class="area-name" style="color:var(--muted)">${L.newArea}</h2></div><button class="add" data-act="add-area">${L.createArea}</button></section>`;
   if(zoned)$("boardEl").innerHTML=zonesHtml(visible,areaHtml);
-  else $("boardEl").innerHTML=visible.map((a,ai)=>areaHtml(a,ai,false)).join("")+`<section class="area" style="border-style:dashed;background:transparent"><div class="area-head"><h2 class="area-name" style="color:var(--muted)">${L.newArea}</h2></div><button class="add" data-act="add-area">${L.createArea}</button></section>`;
+  else if(magnet){stackCols(visible,cols,"col");bdEl.innerHTML=visible.map((a,ai)=>areaHtml(a,ai,false)).join("")+newBox;}
+  else if(cols&&gm==="rows")bdEl.innerHTML=visible.map((a,ai)=>areaHtml(a,ai,false)).join("")+newBox+Array.from({length:cols-1},(_,k)=>`<div class="zrz-in" data-zrz="gcol" data-i="${k}" title="${esc(zT().rzW)}"></div>`).join("");
+  else if(cols&&gm==="wide"){
+    // úseky: běžné oblasti ve sloupcích, široká oblast (a.span ≥ 2) dostane vlastní řadu
+    const segs=[];let cur=null;visible.forEach(a=>{const sp=Math.min(cols,Math.round(a.span||1));if(sp>1){if(!segs.length||!segs[segs.length-1].wide)segs.push({wide:[]});segs[segs.length-1].wide.push(a);cur=null;}else{if(!cur){cur=[];segs.push({list:cur});}cur.push(a);}});
+    const last=segs[segs.length-1];let html=segs.map(sg=>{if(sg.wide)return `<div class="gseg">${sg.wide.map(a=>{const sp=Math.min(cols,Math.round(a.span)),c=Math.max(0,Math.min(cols-sp,a.col||0));return areaHtml(a,visible.indexOf(a),false,`grid-column:${c+1}/span ${sp};`);}).join("")}</div>`;
+      const st=stackCols(sg.list,cols,"col"),short=st.reduce((m,c,i)=>c.length<st[m].length?i:m,0);return `<div class="gseg">${st.map((c,i)=>`<div class="acol" data-col="${i}">${c.map(a=>areaHtml(a,visible.indexOf(a),false)).join("")}${sg===last&&i===short?newBox:""}</div>`).join("")}</div>`;}).join("");
+    if(!last||last.wide)html+=`<div class="gseg"><div class="acol" data-col="0">${newBox}</div></div>`;
+    bdEl.innerHTML=html+Array.from({length:cols-1},(_,k)=>`<div class="zrz-in" data-zrz="gcol" data-i="${k}" title="${esc(zT().rzW)}"></div>`).join("");}
+  else if(cols){const st=stackCols(visible,cols,"col"),short=st.reduce((m,c,i)=>c.length<st[m].length?i:m,0);
+    $("boardEl").innerHTML=st.map((c,i)=>`<div class="acol" data-col="${i}">${c.map(a=>areaHtml(a,visible.indexOf(a),false)).join("")}${i===short?newBox:""}</div>`).join("")+Array.from({length:cols-1},(_,k)=>`<div class="zrz-in" data-zrz="gcol" data-i="${k}" title="${esc(zT().rzW)}"></div>`).join("");}
+  else $("boardEl").innerHTML=visible.map((a,ai)=>areaHtml(a,ai,false)).join("")+newBox;
   renderHiddenBar(hiddenAreas);
   applyAreaScroll();
   applySecSizes();
   if(free)freeLayout();
-  if(zoned){zoneFreeLayout();zoneInnerHandles();}else{$("boardEl").style.gridTemplateColumns="";$("boardEl").style.gridTemplateRows="";}
+  if(zoned){zoneFreeLayout();zoneInnerHandles();}else if(magnet)magnetLayout();else if(cols){bdEl.style.gridTemplateColumns=zoneFr(state.board.settings.gridColW,cols);zoneInnerHandles();}
+  if(!magnet&&magRO)magRO.disconnect();
   placeAreaMenu(true);
-  const bb=$("boardBar");if(bb&&visible.length){const min=state.board.settings.areasMin;bb.style.display="flex";bb.innerHTML=`${zoneSplitSel()}${zoned?"":`<button class="btn" data-act="toggle-free" title="${esc(L.freeHelp)}">${esc(state.board.settings.areaFree?L.freeOff:L.freeOn)}</button>`}<button class="btn" id="tidyBtn" data-act="toggle-tidy">${esc(tdT().title)}</button><button class="btn" data-act="toggle-areas-min">${min?"⊞ "+L.expandAreas:"⊟ "+L.minAreas}</button>`;}else if(bb){bb.style.display="none";bb.innerHTML="";}
+  boardBarRender(visible,zoned);renderForgot(visible);vwObserve(bdEl);
 }
 /* ---------- Části desky (settings.zoneSplit, settings.zones) ----------
    Deska se dá rozdělit na poloviny, třetiny, čtvrtiny vedle sebe nebo čtvrtiny 2 × 2.
@@ -796,7 +892,142 @@ const ZONE_T={cs:{split:"Rozdělit desku",none:"Nerozdělovat",halves:"Na polovi
   empty:"Empty part. Drag an area here by ⠿, or add a new one with +.",color:"Part background colour",clear:"No colour",rename:"Part name",moveTo:"Move to part",add:"New area in this part",rzW:"Drag to resize, double-click to even out",rzH:"Drag to resize, double-click to reset"}};
 function zT(){return ZONE_T[(L===DICT.en)?"en":"cs"];}
 const ZSPLIT={"2":2,"3":3,"4":4,"2x2":4};
+/* ---------- Zobrazení (settings.boardView, gridMode, forgotten, areaFocus) ----------
+   Uživatel si vybírá v okně „Zobrazení“ s náhledy. Deska = oblasti; Nástěnka, Časová osa
+   a Seznam ukazují všechny odkazy z viditelných oblastí najednou. gridMode platí pro mřížku
+   (areaCols): rows = řádky jako dřív, stack = nezávislé sloupce (a.col), wide = sloupce
+   a široké oblasti (a.span), magnet = oblast se přichytí ke sloupci a dojede nahoru (a.my). */
+const VIEW_T={cs:{btn:"Zobrazení",view:"Pohled",board:"Deska",boardD:"Oblasti s odkazy jako dosud",wall:"Nástěnka",wallD:"Všechny odkazy jako karty s náhledem, oblasti jako štítky",time:"Časová osa",timeD:"Odkazy podle data přidání",table:"Seznam",tableD:"Tabulka k úklidu, řazení klikem na hlavičku",
+  grid:"Oblasti na desce",nogrid:"Bez mřížky",nogridD:"Oblasti vedle sebe podle své šířky",rows:"Řádky",rowsD:"Vedle dlouhé oblasti zůstane volné místo",stack:"Sloupce",stackD:"Oblast leží ve sloupci, který jí vybereš",wide:"Sloupce + široké",wideD:"Jako Sloupce, oblast jde roztáhnout přes víc sloupců",magnet:"Magnetická",magnetD:"Polož oblast kamkoli, přichytí se ke sloupci a dojede nahoru",ncols:"Počet sloupců:",
+  zonesNote:"Deska je rozdělená na části. Uvnitř částí platí Řádky, nebo Sloupce (Sloupce + široké a Magnetická se tam chovají jako Sloupce).",
+  extra:"Doplňky",forgot:"Ukazovat nad deskou zapomenuté odkazy",focus:"Klik na název oblasti ji otevře přes celou obrazovku",
+  all:"Vše",week:"Posledních 7 dní",month:"Posledních 30 dní",older:"Starší",undated:"Bez data přidání",
+  tTitle:"Název",tHost:"Web",tArea:"Oblast",tAdded:"Přidáno",tUsed:"Otevřeno",tStatus:"Stav",
+  forgotH:"Dlouho neotevřené",forgotMore:"↻ Jiné",forgotHide:"Skrýt",empty:"Žádné odkazy k zobrazení.",close:"Zavřít"},
+ en:{btn:"View",view:"View",board:"Board",boardD:"Areas with links as before",wall:"Wall",wallD:"All links as preview cards, areas as tags",time:"Timeline",timeD:"Links by date added",table:"List",tableD:"A table for tidying, sort by clicking a header",
+  grid:"Areas on the board",nogrid:"No grid",nogridD:"Areas side by side by their own width",rows:"Rows",rowsD:"A long area leaves empty space next to it",stack:"Columns",stackD:"Each area sits in the column you pick",wide:"Columns + wide",wideD:"Like Columns, an area can span several columns",magnet:"Magnetic",magnetD:"Drop an area anywhere, it snaps to a column and slides up",ncols:"Columns:",
+  zonesNote:"The board is split into parts. Inside parts, Rows or Columns apply (Columns + wide and Magnetic act as Columns there).",
+  extra:"Extras",forgot:"Show forgotten links above the board",focus:"Clicking an area name opens it full screen",
+  all:"All",week:"Last 7 days",month:"Last 30 days",older:"Older",undated:"No date added",
+  tTitle:"Title",tHost:"Site",tArea:"Area",tAdded:"Added",tUsed:"Opened",tStatus:"Status",
+  forgotH:"Not opened for a long time",forgotMore:"↻ Others",forgotHide:"Hide",empty:"No links to show.",close:"Close"}};
+function vT(){return VIEW_T[(L===DICT.en)?"en":"cs"];}
+function gridMode(){const g=state.board.settings.gridMode;return ["rows","stack","wide","magnet"].includes(g)?g:"stack";}
+function viewMode(){const v=state.board.settings.boardView;return ["wall","time","table"].includes(v)?v:"board";}
+let vwArea="",vwSort={k:"added",d:-1},forgotShift=0,vwIO=null,magRO=null,magRaf=0;
+function vwItems(vis){const r=[];vis.forEach((a,ai)=>{if(a.type==="text")return;a.links.forEach(l=>{if(l.url&&matches(l))r.push({a,l,ai});});});return r;}
+function vwCard(a,l,ai){const h=host(l.url),col=lookTab(a,ai),img=isImgUrl(l.url)?l.url:"",pv=img||a.private?null:ixPv[l.url],p=pv&&pv!=="loading"?pv:null,src=img||(p&&p.image)||"";
+  const media=src?`<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('vw-noimg');this.parentNode.textContent='${esc(h).replace(/'/g,"")}'"/>`:esc(a.private?(h[0]||"?").toUpperCase():h);
+  return `<div class="vw-card" data-id="${l.id}" data-area="${a.id}"${!a.private&&!img&&!pv?` data-pv="${esc(l.url)}"`:""} style="--c:${col}"><a class="lib-media vw-media${src?"":" vw-noimg"}" href="${esc(l.url)}" target="_blank" rel="noreferrer">${media}</a><div class="vw-cb"><a class="lk-title" href="${esc(l.url)}" target="_blank" rel="noreferrer">${esc(l.title||h)}</a><div class="vw-meta"><i></i>${esc(a.name)} · ${esc(h)}${l.status==="broken"?` · <span style="color:var(--broken)">${l.code||"✕"}</span>`:""}</div>${l.note?`<div class="note">${esc(l.note)}</div>`:""}</div></div>`;}
+// Náhledy se stahují, až když karta dojede k obrazovce.
+function vwObserve(root){if(!root)return;const cs=root.querySelectorAll("[data-pv]");if(!cs.length)return;
+  if(!("IntersectionObserver" in window)){cs.forEach(c=>ixPreview(c.dataset.pv));return;}
+  if(!vwIO)vwIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vwIO.unobserve(e.target);ixPreview(e.target.dataset.pv);}}),{rootMargin:"400px"});
+  cs.forEach(c=>vwIO.observe(c));}
+function viewHtml(vm,vis){const T=vT(),items=vwItems(vis).sort((x,y)=>(y.l.added||0)-(x.l.added||0));
+  if(vwIO)vwIO.disconnect();if(!items.length)return `<div class="empty">${esc(T.empty)}</div>`;
+  if(vm==="wall"){const n={};items.forEach(x=>n[x.a.id]=(n[x.a.id]||0)+1);if(vwArea&&!n[vwArea])vwArea="";
+    const chips=`<div class="vw-chips"><button class="vw-chip${vwArea?"":" on"}" data-act="vw-area" data-v="">${esc(T.all)} <span class="count">${items.length}</span></button>`+vis.filter(a=>n[a.id]).map(a=>`<button class="vw-chip${vwArea===a.id?" on":""}" data-act="vw-area" data-v="${a.id}" style="--c:${lookTab(a,vis.indexOf(a))}">${esc(a.name)} <span class="count">${n[a.id]}</span></button>`).join("")+`</div>`;
+    return chips+`<div class="vw-wall">${(vwArea?items.filter(x=>x.a.id===vwArea):items).map(x=>vwCard(x.a,x.l,x.ai)).join("")}</div>`;}
+  if(vm==="time"){const now=Date.now(),g=[[T.week,[]],[T.month,[]],[T.older,[]],[T.undated,[]]];
+    items.forEach(x=>{const t=x.l.added||0,d=(now-t)/864e5;g[!t?3:d<=7?0:d<=30?1:2][1].push(x);});
+    return g.filter(x=>x[1].length).map(([h,l])=>`<h3 class="vw-h">${esc(h)} <span class="count">${l.length}</span></h3><div class="vw-grid">${l.map(x=>vwCard(x.a,x.l,x.ai)).join("")}</div>`).join("");}
+  const k=vwSort.k,d=vwSort.d,val=x=>k==="title"?(x.l.title||host(x.l.url)):k==="host"?host(x.l.url):k==="area"?x.a.name:k==="status"?(x.l.status==="broken"?0:x.l.status==="ok"?2:1):(x.l[k]||0);
+  const rows=items.slice().sort((x,y)=>{const a=val(x),b=val(y);return (typeof a==="string"?a.localeCompare(b,"cs"):a-b)*d;});
+  const th=(key,lab)=>`<th><button class="linkbtn" data-act="vw-sort" data-v="${key}">${esc(lab)}${k===key?(d>0?" ▴":" ▾"):""}</button></th>`;
+  return `<div class="vw-table"><table><thead><tr>${th("title",T.tTitle)}${th("host",T.tHost)}${th("area",T.tArea)}${th("added",T.tAdded)}${th("used",T.tUsed)}${th("status",T.tStatus)}</tr></thead><tbody>${rows.map(x=>`<tr data-id="${x.l.id}" data-area="${x.a.id}"><td><a class="lk-title" href="${esc(x.l.url)}" target="_blank" rel="noreferrer">${esc(x.l.title||host(x.l.url))}</a></td><td>${esc(host(x.l.url))}</td><td><span class="vw-dot" style="--c:${lookTab(x.a,x.ai)}"></span>${esc(x.a.name)}</td><td>${rel(x.l.added)}</td><td>${rel(x.l.used)}</td><td>${x.l.status==="broken"?`<span style="color:var(--broken)">${x.l.code||"✕"}</span>`:x.l.status==="ok"?"✓":"–"}</td></tr>`).join("")}</tbody></table></div>`;}
+// Pruh zapomenutých odkazů: 3 náhodné neotevřené přes 30 dní, výběr se mění jednou denně nebo tlačítkem.
+function renderForgot(vis){let el=$("forgotEl");const s=state.board.settings;
+  if(!s.forgotten||viewMode()!=="board"){if(el)el.remove();return;}
+  if(!el){el=document.createElement("div");el.id="forgotEl";$("boardEl").before(el);}
+  const T=vT(),now=Date.now(),old=vwItems(vis).filter(x=>now-Math.max(x.l.used||0,x.l.added||0)>30*864e5);
+  if(!old.length){el.style.display="none";el.innerHTML="";return;}el.style.display="";
+  let seed=(Math.floor(now/864e5)*31+forgotShift*7)>>>0;const pick=[],pool=old.slice();
+  while(pick.length<3&&pool.length){seed=(Math.imul(seed,1103515245)+12345)>>>0;pick.push(pool.splice(seed%pool.length,1)[0]);}
+  el.innerHTML=`<div class="vw-fh"><span>${esc(T.forgotH)}</span><span><button class="linkbtn" data-act="vw-forgot-more">${esc(T.forgotMore)}</button> · <button class="linkbtn" data-act="vw-forgot-hide">${esc(T.forgotHide)}</button></span></div><div class="vw-fgrid">${pick.map(x=>vwCard(x.a,x.l,x.ai)).join("")}</div>`;vwObserve(el);}
+// Fokus: jedna oblast přes celou obrazovku jako velké karty.
+function openFocus(id){if(!A(id))return;const m=tidyEl("vwFocus","vw-modal");m.dataset.id=id;m.style.display="flex";document.body.classList.add("vw-lock");renderFocus();}
+function renderFocus(){const m=$("vwFocus");if(!m||m.style.display!=="flex")return;const a=A(m.dataset.id);if(!a){closeFocus();return;}
+  const vis=state.board.areas.filter(x=>!x.hidden),ai=Math.max(0,vis.indexOf(a)),T=vT();
+  const body=a.type==="text"?a.links.map(l=>`<div class="vw-card" style="--c:${lookTab(a,ai)}"><div class="vw-cb"><div style="white-space:pre-wrap">${esc(l.text||"")}</div>${l.note?`<div class="note">${esc(l.note)}</div>`:""}</div></div>`).join(""):a.links.filter(l=>l.url).map(l=>vwCard(a,l,ai)).join("");
+  m.innerHTML=`<div class="vw-focus" role="dialog" aria-modal="true" style="--c:${lookTab(a,ai)}"><div class="vw-fh2"><h2>${esc(a.name)} <span class="count">${a.links.length}</span></h2><button class="linkbtn" data-act="vw-focus-close" title="${esc(T.close)}" style="font-size:20px">×</button></div><div class="vw-grid">${body||`<div class="empty">${esc(T.empty)}</div>`}</div></div>`;vwObserve(m);}
+function closeFocus(){const m=$("vwFocus");if(m){m.style.display="none";m.innerHTML="";}document.body.classList.remove("vw-lock");}
+// Magnetická mřížka: oblasti seřazené podle a.my padají do svého sloupce (a.col, šířka a.span) co nejvýš.
+function magnetLayout(){const bd=$("boardEl");if(!bd||!bd.classList.contains("gm-magnet")){if(magRO)magRO.disconnect();return;}
+  const els=[...bd.querySelectorAll(":scope > .area")];if(!els.length)return;
+  if(getComputedStyle(els[0]).position!=="absolute"){bd.style.height="";return;}
+  const n=state.board.settings.areaCols||1,cs=getComputedStyle(bd),pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,gap=18,cw=(bd.clientWidth-pl-(parseFloat(cs.paddingRight)||0)-gap*(n-1))/n,h=Array(n).fill(0);
+  const my=x=>x.a&&typeof x.a.my==="number"?x.a.my:1e9;
+  const it=els.map((el,i)=>({el,a:A(el.dataset.areaId),i})).sort((x,y)=>(!x.a)-(!y.a)||my(x)-my(y)||x.i-y.i);
+  for(const x of it){const a=x.a,sp=a?Math.max(1,Math.min(n,Math.round(a.span||1))):1;let c=a?Math.max(0,Math.min(n-sp,a.col||0)):h.indexOf(Math.min(...h));
+    let top=0;for(let k=c;k<c+sp;k++)top=Math.max(top,h[k]);
+    x.el.style.left=(pl+c*(cw+gap))+"px";x.el.style.width=(sp*cw+(sp-1)*gap)+"px";x.el.style.top=(pt+top)+"px";
+    const hh=x.el.offsetHeight;for(let k=c;k<c+sp;k++)h[k]=top+hh+gap;if(a)a.my=top;}
+  bd.style.height=(pt+Math.max(0,...h)+8)+"px";
+  if(!window.ResizeObserver)return;if(!magRO)magRO=new ResizeObserver(()=>{cancelAnimationFrame(magRaf);magRaf=requestAnimationFrame(magnetLayout);});
+  magRO.disconnect();els.forEach(el=>magRO.observe(el));}
+// x, y = levý horní roh oblasti vůči desce
+function magnetDrop(a,x,y,w){const bd=$("boardEl"),n=state.board.settings.areaCols||1,cs=getComputedStyle(bd),pl=parseFloat(cs.paddingLeft)||0,pt=parseFloat(cs.paddingTop)||0,cw=(bd.clientWidth-pl-(parseFloat(cs.paddingRight)||0)-18*(n-1))/n;
+  const sp=Math.max(1,Math.min(n,Math.round(a.span||1)));a.col=Math.max(0,Math.min(n-sp,Math.round((x-pl)/(cw+18))));a.my=y-pt-1;save();renderAreas();}
+addEventListener("resize",()=>{cancelAnimationFrame(magRaf);magRaf=requestAnimationFrame(magnetLayout);});
+// Okno Zobrazení: dlaždice s malými náhledy.
+const VP_C=["#5B3A57","#3f6b5c","#a4683a","#3d5a8a"];
+function vpB(c,h,st){return `<i class="vp-b" style="--c:${VP_C[c]};height:${h}px;${st||""}"></i>`;}
+function vpMini(k){const g=(cols,inner)=>`<div class="vp-mini" style="grid-template-columns:${cols}">${inner}</div>`,st=x=>`<div style="display:flex;flex-direction:column;gap:3px">${x}</div>`,hole=h=>`<i class="vp-hole" style="height:${h}px"></i>`;
+  if(k==="board")return `<div class="vp-mini" style="display:flex;flex-wrap:wrap;align-content:flex-start">${vpB(0,26,"width:38%")}${vpB(1,18,"width:28%")}${vpB(2,22,"width:24%")}${vpB(3,16,"width:30%")}${vpB(1,20,"width:40%")}</div>`;
+  if(k==="wall"){const ks=[[0,18],[1,10],[2,22],[3,14],[2,12],[1,20],[0,10],[3,16],[1,12],[0,14]];return `<div class="vp-mini" style="display:block;column-count:5;column-gap:3px">${ks.map(([c,h])=>`<i class="vp-k" style="--c:${VP_C[c]};height:${h}px"></i>`).join("")}</div>`;}
+  if(k==="time")return `<div class="vp-mini" style="grid-template-columns:1fr 1fr 1fr">${vpB(2,9)}${vpB(1,9)}<span></span><i style="grid-column:1/-1;height:2px;background:var(--lineStrong)"></i>${vpB(0,9)}${vpB(3,9)}${vpB(1,9)}<i style="grid-column:1/-1;height:2px;background:var(--lineStrong)"></i>${vpB(0,9)}${vpB(2,9)}</div>`;
+  if(k==="table")return `<div class="vp-mini" style="grid-template-columns:1fr">${[0,1,2,3,1,0].map(c=>`<i style="display:block;height:6px;border-bottom:1px solid var(--lineStrong);border-left:3px solid ${VP_C[c]}"></i>`).join("")}</div>`;
+  if(k==="none")return vpMini("board");
+  if(k==="rows")return g("1fr 1fr 1fr",`${vpB(0,40)}${st(vpB(1,14)+hole(22))}${st(vpB(2,18)+hole(18))}${vpB(3,12)}${vpB(1,12)}`);
+  if(k==="stack")return g("1.3fr 1fr 1fr",`${vpB(0,56)}${st(vpB(1,14)+vpB(3,10)+vpB(1,14))}${st(vpB(2,20)+vpB(0,12))}`);
+  if(k==="wide")return g("1fr 1fr 1fr",`${vpB(0,28)}${st(vpB(1,12)+vpB(3,12))}${st(vpB(2,18))}${vpB(3,14,"grid-column:1/span 2")}${vpB(1,14)}`);
+  if(k==="magnet")return `<div class="vp-mini" style="display:block">${vpB(0,50,"position:absolute;left:4px;top:4px;width:22%")}${vpB(3,14,"position:absolute;left:28%;top:4px;width:46%")}${vpB(1,16,"position:absolute;left:28%;top:22px;width:22%")}${vpB(2,26,"position:absolute;left:52%;top:22px;width:22%")}${vpB(1,18,"position:absolute;left:76%;top:4px;width:21%")}</div>`;
+  return "";}
+function vpHtml(){const T=vT(),s=state.board.settings,vm=viewMode(),gm=gridMode(),noGrid=!s.areaCols||s.areaFree||s.gridUnified;
+  const tile=(k,v,on,name,desc)=>`<button class="vp-tile${on?" on":""}" data-act="vp-set" data-k="${k}" data-v="${v}">${vpMini(v)}<b>${esc(name)}</b><span>${esc(desc)}</span></button>`;
+  return `<h4>${esc(T.view)}</h4><div class="vp-tiles">${tile("boardView","board",vm==="board",T.board,T.boardD)}${tile("boardView","wall",vm==="wall",T.wall,T.wallD)}${tile("boardView","time",vm==="time",T.time,T.timeD)}${tile("boardView","table",vm==="table",T.table,T.tableD)}</div>
+    <h4>${esc(T.grid)}</h4><div class="vp-tiles">${tile("gridMode","none",noGrid,T.nogrid,T.nogridD)}${["rows","stack","wide","magnet"].map(v=>tile("gridMode",v,!noGrid&&gm===v,T[v],T[v+"D"])).join("")}</div>
+    <div class="vp-cols">${esc(T.ncols)} ${[2,3,4,5,6].map(n=>`<button class="${!noGrid&&s.areaCols===n?"on":""}" data-act="vp-set" data-k="cols" data-v="${n}">${n}</button>`).join("")}</div>
+    ${zonesOn()?`<p class="vp-note">${esc(T.zonesNote)}</p>`:""}
+    <h4>${esc(T.extra)}</h4><label class="vp-chk"><input type="checkbox" data-act="vp-chk" data-k="forgotten" ${s.forgotten?"checked":""}/> ${esc(T.forgot)}</label><label class="vp-chk"><input type="checkbox" data-act="vp-chk" data-k="areaFocus" ${s.areaFocus!==false?"checked":""}/> ${esc(T.focus)}</label>`;}
+function vpOpenNow(){const p=$("viewPop");return !!(p&&p.style.display==="block");}
+function vpClose(){const p=$("viewPop");if(p){p.style.display="none";p.innerHTML="";}}
+function vpOpen(){const p=tidyEl("viewPop","vp-pop");p.innerHTML=vpHtml();p.style.display="block";vpPlace();}
+function vpPlace(){const p=$("viewPop"),b=$("viewBtn");if(!p||!b||!b.getClientRects().length){vpClose();return;}const r=b.getBoundingClientRect();
+  p.style.top=Math.min(r.bottom+6,innerHeight-120)+"px";p.style.left=Math.max(8,Math.min(document.documentElement.clientWidth-p.offsetWidth-8,r.left))+"px";}
+document.addEventListener("pointerdown",e=>{if(vpOpenNow()&&!e.target.closest("#viewPop,#viewBtn"))vpClose();},true);
+addEventListener("scroll",()=>{if(vpOpenNow())vpPlace();},true);
+addEventListener("resize",()=>{if(vpOpenNow())vpPlace();});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(vpOpenNow()){vpClose();e.stopImmediatePropagation();}else if($("vwFocus")&&$("vwFocus").style.display==="flex"){closeFocus();e.stopImmediatePropagation();}},true);
+document.body.addEventListener("click",e=>{
+  if(e.target.id==="vwFocus"){closeFocus();return;}
+  const nm=e.target.closest("#boardEl .area-name");if(nm&&state.board.settings.areaFocus!==false){const ae=nm.closest("[data-area-id]");if(ae){openFocus(ae.dataset.areaId);return;}}
+  const el=e.target.closest("[data-act^='vp-'],[data-act^='vw-']");if(!el||el.dataset.act==="vp-chk")return;const act=el.dataset.act,s=state.board.settings,v=el.dataset.v;
+  if(act==="vp-toggle"){if(vpOpenNow())vpClose();else vpOpen();return;}
+  if(act==="vp-set"){const k=el.dataset.k;
+    if(k==="boardView")s.boardView=v;
+    else if(k==="gridMode"){if(v==="none")s.areaCols=0;else{s.gridMode=v;if(!s.areaCols)s.areaCols=4;s.areaFree=false;s.gridUnified=false;s.boardView="board";}}
+    else if(k==="cols"){s.areaCols=+v;s.areaFree=false;s.gridUnified=false;s.boardView="board";}
+    save();renderAreas();if(vpOpenNow()){$("viewPop").innerHTML=vpHtml();vpPlace();}return;}
+  if(act==="vw-area"){vwArea=v||"";renderAreas();}
+  else if(act==="vw-sort"){vwSort=vwSort.k===v?{k:v,d:-vwSort.d}:{k:v,d:v==="added"||v==="used"?-1:1};renderAreas();}
+  else if(act==="vw-forgot-more"){forgotShift++;renderForgot(state.board.areas.filter(a=>!a.hidden));}
+  else if(act==="vw-forgot-hide"){s.forgotten=false;save();renderAreas();}
+  else if(act==="vw-focus-close")closeFocus();});
+document.body.addEventListener("change",e=>{const el=e.target.closest("[data-act='vp-chk']");if(!el)return;state.board.settings[el.dataset.k]=el.checked;save();renderAreas();});
+function boardBarRender(visible,zoned){
+  const bb=$("boardBar");if(bb&&visible.length){const min=state.board.settings.areasMin;bb.style.display="flex";bb.innerHTML=`<button class="btn" id="viewBtn" data-act="vp-toggle">▤ ${esc(vT().btn)}</button>${zoneSplitSel()}${zoned?"":`<button class="btn" data-act="toggle-free" title="${esc(L.freeHelp)}">${esc(state.board.settings.areaFree?L.freeOff:L.freeOn)}</button>`}<button class="btn" id="tidyBtn" data-act="toggle-tidy">${esc(tdT().title)}</button><button class="btn" data-act="toggle-areas-min">${min?"⊞ "+L.expandAreas:"⊟ "+L.minAreas}</button>`;}else if(bb){bb.style.display="none";bb.innerHTML="";}
+  if(bb&&viewMode()!=="board")[...bb.children].forEach(c=>{if(c.id!=="viewBtn")c.remove();});}
 function zonesOn(){return ZSPLIT[state.board.settings.zoneSplit]||0;}
+// Rozdělí oblasti do n sloupců podle a[key]; oblast bez sloupce dostane i % n (pořadí
+// jako dřív v mřížce) a uloží se, aby pak přesuny nic nepřeházely.
+function stackCols(list,n,key){const c=Array.from({length:n},()=>[]);let ch=false;
+  list.forEach((a,i)=>{if(!(a[key]>=0)){a[key]=i%n;ch=true;}c[Math.min(a[key],n-1)].push(a);});if(ch)save();return c;}
+// Sloupec, ve kterém oblast leží (null = deska ani část nejsou ve sloupcích).
+function stackOf(a){const s=state.board.settings;
+  if(zonesOn()){const z=zoneById(areaZoneId(a,zoneList()));return z&&z.mode!=="free"&&gridMode()!=="rows"?{key:"zcol",n:Math.max(1,Math.min(4,z.cols||1))}:null;}
+  return viewMode()==="board"&&!s.areaFree&&!s.gridUnified&&s.areaCols&&gridMode()!=="rows"?{key:"col",n:s.areaCols}:null;}
 function zoneList(){const s=state.board.settings,n=zonesOn();if(!Array.isArray(s.zones))s.zones=[];
   while(s.zones.length<n)s.zones.push({id:uid(),name:zT().part+" "+(s.zones.length+1),color:"",mode:"cols",cols:s.zoneSplit==="2"?2:1});
   return s.zones.slice(0,n);}
@@ -809,8 +1040,8 @@ function zoneSplitSel(){const v=state.board.settings.zoneSplit||"",t=zT(),o=[[""
 function zoneFr(arr,n){return Array.isArray(arr)&&arr.length===n&&arr.every(x=>x>0)?arr.map(x=>`minmax(0,${x}fr)`).join(" "):`repeat(${n},minmax(0,1fr))`;}
 function zoneRows(){const s=state.board.settings,nr=s.zoneSplit==="2x2"?2:1,r=Array.isArray(s.zoneRowH)?s.zoneRowH:[];return Array.from({length:nr},(_,j)=>r[j]>0?r[j]:0);}
 function zoneRowsCss(rows){return rows.some(v=>v>0)?rows.map(v=>v>0?v+"px":"auto").join(" "):"";}
-function zoneInnerHandles(){document.querySelectorAll("#boardEl .zone-body.zcols").forEach(b=>{const hs=b.querySelectorAll(":scope > .zrz-in");if(!hs.length)return;
-  const cs=getComputedStyle(b),w=cs.gridTemplateColumns.split(" ").map(parseFloat),g=parseFloat(cs.columnGap)||0;let x=0;
+function zoneInnerHandles(){document.querySelectorAll("#boardEl .zone-body.zcols,#boardEl.gridded").forEach(b=>{const hs=b.querySelectorAll(":scope > .zrz-in");if(!hs.length)return;
+  const cs=getComputedStyle(b),w=cs.gridTemplateColumns.split(" ").map(parseFloat),g=parseFloat(cs.columnGap)||0;let x=parseFloat(cs.paddingLeft)||0;
   hs.forEach((h,k)=>{x+=w[k]||0;h.style.left=(x+g*k+g/2)+"px";});});}
 function zonesHtml(visible,areaHtml){const zones=zoneList(),t=zT(),q=state.board.settings.zoneSplit==="2x2",nc=q?2:zones.length,rows=zoneRows();
   const bd=$("boardEl");bd.classList.toggle("z2x2",q);bd.style.setProperty("--zn",nc);
@@ -821,13 +1052,13 @@ function zonesHtml(visible,areaHtml){const zones=zoneList(),t=zT(),q=state.board
     const hx=ci<nc-1?`<div class="zrz-x" data-zrz="col" data-i="${ci}" title="${esc(t.rzW)}"></div>`:"",hy=`<div class="zrz-y" data-zrz="row" data-i="${ri}" title="${esc(t.rzH)}"></div>`;
     const hin=!fr&&c>1?Array.from({length:c-1},(_,k)=>`<div class="zrz-in" data-zrz="icol" data-zone="${z.id}" data-i="${k}" title="${esc(t.rzW)}"></div>`).join(""):"";
     return `<div class="zone${col?" tinted":""}${rows[ri]?" zfix":""}" data-zone="${z.id}"${col?` style="--zc:${col}"`:""}>${hx}${hy}<div class="zone-head"><button class="zone-name" data-act="zone-rename" data-zone="${z.id}" title="${esc(t.rename)}">${esc(z.name||t.part)}</button><span class="zone-tools"><select data-act="zone-mode" data-zone="${z.id}">${opts}</select><input type="color" data-act="zone-color" data-zone="${z.id}" value="${col||"#ffffff"}" title="${esc(t.color)}"/>${col?`<button class="icon" data-act="zone-color-clear" data-zone="${z.id}" title="${esc(t.clear)}">×</button>`:""}<button class="icon" data-act="add-area" data-zone="${z.id}" title="${esc(t.add)}">+</button></span></div>
-      <div class="zone-body ${fr?"zfree":"zcols"}" data-zone-body="${z.id}"${fr?"":` style="grid-template-columns:${zoneFr(z.colW,c)}"`}>${mine.map(a=>areaHtml(a,visible.indexOf(a),fr)).join("")||`<div class="zone-empty">${esc(t.empty)}</div>`}${hin}</div></div>`;}).join("");}
+      <div class="zone-body ${fr?"zfree":"zcols"}" data-zone-body="${z.id}"${fr?"":` style="grid-template-columns:${zoneFr(z.colW,c)}"`}>${!mine.length?`<div class="zone-empty">${esc(t.empty)}</div>`:fr||gridMode()==="rows"?mine.map(a=>areaHtml(a,visible.indexOf(a),fr)).join(""):stackCols(mine,c,"zcol").map((s,i)=>`<div class="acol" data-col="${i}">${s.map(a=>areaHtml(a,visible.indexOf(a),false)).join("")}</div>`).join("")}${hin}</div></div>`;}).join("");}
 // Tažení úchytů: mezi částmi (šířka), pod částí (výška řady), mezi sloupci uvnitř části.
 let zrz=null;
 document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest("#boardEl [data-zrz]");if(!h||e.button!==0)return;e.preventDefault();e.stopPropagation();
   const k=h.dataset.zrz,i=+h.dataset.i,bd=$("boardEl");
   if(k==="row")zrz={k,i,sy:e.clientY,h0:h.closest(".zone").offsetHeight,bd};
-  else{const box=k==="col"?bd:h.closest("[data-zone-body]");zrz={k,i,sx:e.clientX,w:getComputedStyle(box).gridTemplateColumns.split(" ").map(parseFloat),box,zid:h.dataset.zone,min:k==="col"?180:110,bd};}
+  else{const box=k==="col"||k==="gcol"?bd:h.closest("[data-zone-body]");zrz={k,i,sx:e.clientX,w:getComputedStyle(box).gridTemplateColumns.split(" ").map(parseFloat),box,zid:h.dataset.zone,min:k==="col"?180:110,bd};}
   bd.classList.add("zresizing");try{h.setPointerCapture(e.pointerId);}catch(_){}},true);
 window.addEventListener("pointermove",e=>{if(!zrz)return;const g=zrz;
   if(g.k==="row"){const r=zoneRows();r[g.i]=Math.max(140,Math.round(g.h0+e.clientY-g.sy));g.cur=r;g.bd.style.gridTemplateRows=zoneRowsCss(r);return;}
@@ -836,12 +1067,12 @@ window.addEventListener("pointermove",e=>{if(!zrz)return;const g=zrz;
   g.box.style.gridTemplateColumns=w.map(x=>`minmax(0,${x}fr)`).join(" ");zoneInnerHandles();});
 window.addEventListener("pointerup",()=>{if(!zrz)return;const g=zrz;zrz=null;g.bd.classList.remove("zresizing");if(!g.cur)return;const s=state.board.settings;
   const norm=w=>{const t=w.reduce((x,y)=>x+y,0)||1;return w.map(x=>Math.round(x/t*10000)/100);};
-  if(g.k==="row")s.zoneRowH=g.cur;else if(g.k==="col")s.zoneColW=norm(g.cur);else{const z=zoneById(g.zid);if(z)z.colW=norm(g.cur);}
+  if(g.k==="row")s.zoneRowH=g.cur;else if(g.k==="col")s.zoneColW=norm(g.cur);else if(g.k==="gcol")s.gridColW=norm(g.cur);else{const z=zoneById(g.zid);if(z)z.colW=norm(g.cur);}
   save();renderAreas();});
 document.addEventListener("dblclick",e=>{const h=e.target.closest&&e.target.closest("#boardEl [data-zrz]");if(!h)return;const s=state.board.settings,k=h.dataset.zrz;
-  if(k==="row"){const r=zoneRows();r[+h.dataset.i]=0;s.zoneRowH=r;}else if(k==="col")delete s.zoneColW;else{const z=zoneById(h.dataset.zone);if(z)delete z.colW;}
+  if(k==="row"){const r=zoneRows();r[+h.dataset.i]=0;s.zoneRowH=r;}else if(k==="col")delete s.zoneColW;else if(k==="gcol")delete s.gridColW;else{const z=zoneById(h.dataset.zone);if(z)delete z.colW;}
   save();renderAreas();});
-addEventListener("resize",()=>{if(zonesOn())zoneInnerHandles();});
+addEventListener("resize",()=>{if(zonesOn()||$("boardEl").classList.contains("gridded"))zoneInnerHandles();});
 // Volná část: oblast bez místa jde dolů pod ostatní, část je vysoká jako nejnižší oblast.
 function zoneFreeLayout(){let moved=false;
   document.querySelectorAll("#boardEl .zone-body.zfree").forEach(zb=>{const els=[...zb.querySelectorAll(":scope > .area[data-area-id]")];let bottom=0;
@@ -933,7 +1164,6 @@ function renderNewBlock(){
 function renderNewArea(){
   $("newAreaPanel").innerHTML=`<h3>${L.naTitle} <button class="linkbtn" data-act="close-panel" data-panel="newAreaPanel" style="float:right;font-size:16px">×</button></h3>
    <div class="set-row"><span>${L.fName}</span><input type="text" id="naName" style="flex:1;min-width:160px"/></div>
-   <div class="set-row"><span>${L.fType}</span><select id="naType"><option value="links">${L.optLinks}</option><option value="text">${L.optText}</option></select></div>
    <div class="set-row"><span>${L.fColor}</span><input type="color" id="naColor" value="#5B3A57"/></div>
    <div style="margin-top:10px"><button class="btn primary" data-act="create-area">${L.fCreate}</button> <button class="btn" data-act="close-panel" data-panel="newAreaPanel">${L.fCancel}</button></div>`;
 }
@@ -1317,7 +1547,7 @@ document.body.addEventListener("click",e=>{const el=e.target.closest("[data-act]
   else if(act==="share-extend-do"){extendShare(el.dataset.token);}
   /* areas */
   else if(act==="add-area"){newAreaZone=el.dataset.zone||null;renderNewArea();$("newAreaPanel").style.display="block";$("newAreaPanel").scrollIntoView({behavior:"smooth",block:"nearest"});}
-  else if(act==="create-area"){const name=($("naName").value||"").trim();if(!name){$("naName").focus();return;}const type=$("naType").value;const color=$("naColor").value||"#5B3A57";state.board.areas.push({id:uid(),name,type,color,links:[],...(newAreaZone&&zonesOn()?{zone:newAreaZone}:{})});newAreaZone=null;$("newAreaPanel").style.display="none";save();render();}
+  else if(act==="create-area"){const name=($("naName").value||"").trim();if(!name){$("naName").focus();return;}const type="links";const color=$("naColor").value||"#5B3A57";state.board.areas.push({id:uid(),name,type,color,links:[],...(newAreaZone&&zonesOn()?{zone:newAreaZone}:{})});newAreaZone=null;$("newAreaPanel").style.display="none";save();render();}
   else if(act==="rename-area"){const a=A(id);const n=prompt(L.pName,a.name);if(n&&n.trim()){a.name=n.trim();save();render();}}
   else if(act==="toggle-type"){const a=A(id);a.type=a.type==="text"?"links":"text";save();render();}
   else if(act==="hide-area"){const a=A(id);if(a){a.hidden=true;save();render();}}
@@ -1327,8 +1557,10 @@ document.body.addEventListener("click",e=>{const el=e.target.closest("[data-act]
   else if(act==="toggle-areas-min"){state.board.settings.areasMin=!state.board.settings.areasMin;save();renderAreas();}
   else if(act==="unhide-area"){const a=A(id);if(a){a.hidden=false;save();render();}}
   else if(act==="del-area"){const a=A(id);if(a.links.length===0||confirm("Smazat oblast „"+a.name+"“?")){toTrash("area",a.name,{item:a});state.board.areas=state.board.areas.filter(x=>x.id!==id);save();render();}}
+  else if((act==="area-left"||act==="area-right")&&A(id)&&stackOf(A(id))){const a=A(id),sk=stackOf(a),v=Math.max(0,Math.min(sk.n-1,(a[sk.key]||0)+(act==="area-left"?-1:1)));if(v!==a[sk.key]){a[sk.key]=v;save();render();}}
   else if(act==="area-left"||act==="area-right"){const i=state.board.areas.findIndex(a=>a.id===id),j=i+(act==="area-left"?-1:1),ar=state.board.areas;if(j>=0&&j<ar.length){[ar[i],ar[j]]=[ar[j],ar[i]];save();render();}}
-  else if(act==="add-link"){const a=A(id);if(a.type==="text"){const t=prompt(L.pItem);if(t&&t.trim()){const no=prompt(L.pNote,"")||"";a.links.push({id:uid(),text:t.trim(),note:no.trim()});save();render();}}else{const u=normUrl(prompt(L.pUrl));if(!u)return;const d=dupOf(u);if(d&&!confirm(lbT().dupAsk.replace("{a}",d.name)))return;const ti=prompt(L.pTitle,"")||"",no=prompt(L.pNote,"")||"";a.links.push({id:uid(),title:ti.trim()||host(u),url:u,note:no.trim(),status:"unknown",lastChecked:null,code:0});save();render();}}
+  else if(act==="add-link"){const a=A(id);if(a.type==="text"){const t=prompt(L.pItem);if(t&&t.trim()){const no=prompt(L.pNote,"")||"";a.links.push({id:uid(),text:t.trim(),note:no.trim()});save();render();}}else addAny(a,prompt(L.pAny));}
+  else if(act==="add-img"){const a=A(id);if(!a)return;const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.onchange=()=>addImages(a,[...i.files]);i.click();}
   else if(act==="edit-link"){const a=A(areaId),l=a.links.find(x=>x.id===id);if(!l.url){const ti=prompt(L.pTitle,l.title||"");if(ti===null)return;const nu=normUrl((prompt(L.pEditU,"")||"").trim());l.title=ti.trim()||l.title;if(nu){l.url=nu;l.status="unknown";l.code=0;}save();render();return;}const u=normUrl(prompt(L.pEditU,l.url));if(!u)return;const ti=prompt(L.pTitle,l.title)||"",no=prompt(L.pNote,l.note||"")||"";const ch=u!==l.url;l.url=u;l.title=ti.trim()||host(u);l.note=no.trim();if(ch){l.status="unknown";l.code=0;}save();render();}
   else if(act==="edit-txt")startEdit("txt:"+areaId+":"+id);
   else if(act==="note-txt"){const a=A(areaId),l=a.links.find(x=>x.id===id);if(!l)return;const no=prompt(L.pNote,l.note||"");if(no===null)return;l.note=no.trim();save();render();}
@@ -1453,10 +1685,6 @@ $("checkAll").onclick=async()=>{const b=$("checkAll"),since=Date.now();b.disable
 
 /* drag odkazů + oblastí */
 const board=$("boardEl");let areaDrag=null,newAreaZone=null;
-// Šířka v mřížce je a.span v sloupcích, klidně necelých (1.6). Necelá oblast zabere
-// celé sloupce do nejbližšího vyššího a šířkou se zkrátí; 18px je mezera desky.
-function gridWp(span,cols){const sp=Math.min(span,cols),n=Math.ceil(sp-1e-6);return {n,w:sp<n-1e-6?`calc((100% + 18px) * ${+(sp/n).toFixed(4)} - 18px)`:""};}
-function gridW(span,cols){const p=gridWp(span,cols);return `grid-column:span ${p.n};`+(p.w?`width:${p.w};`:"");}
 /* Volné rozložení: přepnutí zapamatuje, kde oblasti právě jsou (nic neposkočí), oblast
    se chytá za hlavičku (mimo tlačítka) a pokládá kamkoli; deska je vysoká jako nejnižší oblast. */
 function freeCapture(){const bd=$("boardEl"),b=bd.getBoundingClientRect();
@@ -1473,9 +1701,9 @@ function freeLayout(){const bd=$("boardEl");if(!bd||getComputedStyle(bd).display
 let fmv=null;
 board.addEventListener("pointerdown",e=>{if(e.button!==0)return;const hd=e.target.closest(".area-head");if(!hd||e.target.closest("button,input,select,textarea,a"))return;
   const ae=hd.closest(".area[data-area-id]");if(!ae)return;const zb=ae.parentElement&&ae.parentElement.classList.contains("zfree")?ae.parentElement:null;
-  if(!zb&&!state.board.settings.areaFree)return;if(getComputedStyle(ae).position!=="absolute")return;e.preventDefault();
+  const mag=board.classList.contains("gm-magnet");if(!zb&&!state.board.settings.areaFree&&!mag)return;if(getComputedStyle(ae).position!=="absolute")return;e.preventDefault();
   const top=Math.max(0,...state.board.areas.map(x=>x.fz||1))+1;ae.style.zIndex=top;ae.classList.add("moving");
-  fmv={id:ae.dataset.areaId,el:ae,sx:e.clientX,sy:e.clientY,x:ae.offsetLeft,y:ae.offsetTop,z:top,zb,px:e.clientX,py:e.clientY};if(zb)board.classList.add("zmoving");try{hd.setPointerCapture(e.pointerId);}catch(_){}});
+  fmv={id:ae.dataset.areaId,el:ae,sx:e.clientX,sy:e.clientY,x:ae.offsetLeft,y:ae.offsetTop,z:top,zb,mag,px:e.clientX,py:e.clientY};if(zb)board.classList.add("zmoving");try{hd.setPointerCapture(e.pointerId);}catch(_){}});
 window.addEventListener("pointermove",e=>{if(!fmv)return;fmv.px=e.clientX;fmv.py=e.clientY;if(fmv.zb){const t=zoneFromPoint(e.clientX,e.clientY,fmv.el);document.querySelectorAll("#boardEl .zone.zover").forEach(x=>{if(x!==t)x.classList.remove("zover");});if(t&&t.dataset.zone!==fmv.zb.dataset.zoneBody)t.classList.add("zover");}fmv.el.style.left=Math.max(0,fmv.x+e.clientX-fmv.sx)+"px";fmv.el.style.top=Math.max(0,fmv.y+e.clientY-fmv.sy)+"px";});
 window.addEventListener("pointerup",()=>{if(!fmv)return;const g=fmv,a=A(g.id);fmv=null;g.el.classList.remove("moving");board.classList.remove("zmoving");if(!a)return;
   if(g.zb){board.classList.remove("zmoving");document.querySelectorAll("#boardEl .zone.zover").forEach(x=>x.classList.remove("zover"));a.fz=g.z;
@@ -1483,14 +1711,15 @@ window.addEventListener("pointerup",()=>{if(!fmv)return;const g=fmv,a=A(g.id);fm
     const t=zoneFromPoint(g.px,g.py,g.el),tb=t&&t.querySelector("[data-zone-body]");
     if(tb&&tb!==g.zb){const r=tb.getBoundingClientRect(),er=g.el.getBoundingClientRect();a.zone=t.dataset.zone;a.zx=Math.max(0,Math.min(Math.round(er.left-r.left),Math.round(r.width-er.width)));a.zy=Math.max(0,Math.round(er.top-r.top));save();renderAreas();return;}
     a.zx=Math.max(0,Math.min(Math.round(g.el.offsetLeft),Math.round(g.zb.clientWidth-g.el.offsetWidth)));a.zy=Math.round(g.el.offsetTop);g.el.style.left=a.zx+"px";save();zoneFreeLayout();return;}
+  if(g.mag){magnetDrop(a,g.el.offsetLeft,g.el.offsetTop,g.el.offsetWidth);return;}
   a.fx=Math.round(g.el.offsetLeft);a.fy=Math.round(g.el.offsetTop);a.fz=g.z;save();freeLayout();});
 let rz=null;
 function rzSnap(val,cands,th){let best=val,bd=th;for(const c of cands){const d=Math.abs(c-val);if(d<bd){bd=d;best=c;}}return best;}
 board.addEventListener("pointerdown",e=>{const h=e.target.closest(".area-rz,.area-rz-x,.area-rz-y");if(!h)return;if(state.board.settings.gridUnified)return;const ae=h.closest(".area[data-area-id]");if(!ae)return;e.preventDefault();
   const W=[],H=[];document.querySelectorAll('#boardEl .area[data-area-id]').forEach(o=>{if(o!==ae){W.push(o.offsetWidth);H.push(o.offsetHeight);}});
   const maxW=Math.max(220,(($("boardEl").clientWidth)||1200)-2);
-  const bd=$("boardEl"),cols=bd.classList.contains("gridded")?(state.board.settings.areaCols||0):0;let colW=0,gap=0;if(cols){const cs=getComputedStyle(bd);gap=parseFloat(cs.columnGap)||0;colW=(bd.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-gap*(cols-1))/cols;}
-  rz={id:ae.dataset.areaId,el:ae,sx:e.clientX,sy:e.clientY,sw:ae.offsetWidth,sh:ae.offsetHeight,W,H,maxW,axis:h.dataset.axis||"both",cols,colW,gap,span:0};
+  const bd=$("boardEl"),cols=bd.classList.contains("gridded")||bd.classList.contains("gm-magnet")?(state.board.settings.areaCols||0):0;let colW=0;if(cols){const cs=getComputedStyle(bd);colW=(bd.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0)-18*(cols-1))/cols;}
+  rz={id:ae.dataset.areaId,el:ae,sx:e.clientX,sy:e.clientY,sw:ae.offsetWidth,sh:ae.offsetHeight,W,H,maxW,axis:h.dataset.axis||"both",cols,colW,gm:gridMode()};
   try{h.setPointerCapture(e.pointerId);}catch(_){}});
 window.addEventListener("pointermove",e=>{if(!rz)return;
   // pravý kraj mění jen šířku, spodní jen výšku, roh obojí
@@ -1499,15 +1728,12 @@ window.addEventListener("pointermove",e=>{if(!rz)return;
   if(rz.axis!=="x")h=Math.max(80,rz.sh+(e.clientY-rz.sy));
   const fr=!!state.board.settings.areaFree,ws=rz.axis!=="y"&&!fr?rzSnap(w,rz.W,9):w,hs=rz.axis!=="x"&&!fr?rzSnap(h,rz.H,9):h;
   const snapped=(ws!==w)||(hs!==h);w=ws;h=hs;
-  if(rz.cols&&rz.colW>0){let snap=false;if(rz.axis!=="y"){
-    // volná šířka, ale blízko celého počtu sloupců (16 px) se na ně přichytí
-    const raw=Math.min(rz.maxW,Math.max(200,rz.sw+(e.clientX-rz.sx))),st=rz.colW+rz.gap,c=(raw+rz.gap)/st,n=Math.max(1,Math.min(rz.cols,Math.round(c)));
-    snap=Math.abs(raw-(n*st-rz.gap))<16;rz.span=snap?n:Math.min(rz.cols,Math.round(c*100)/100);
-    const p=gridWp(rz.span,rz.cols);rz.el.style.gridColumn="span "+p.n;rz.el.style.width=p.w;}
-    if(rz.axis!=="x")rz.el.style.height=h+"px";rz.el.classList.toggle("snapping",snap);return;}
+  // v mřížce Sloupce je šířka dána sloupcem (úchyt mezi sloupci); jinde se po puštění zaokrouhlí na celé sloupce (a.span)
+  if(rz.cols){if(rz.axis!=="x")rz.el.style.height=h+"px";if(rz.axis!=="y"&&rz.gm!=="stack")rz.el.style.width=w+"px";rz.el.classList.toggle("snapping",snapped);return;}
   rz.el.style.width=w+"px";rz.el.style.height=h+"px";rz.el.classList.toggle("snapping",snapped);});
 window.addEventListener("pointerup",()=>{if(!rz)return;const ae=rz.el,a=A(rz.id),g=rz;rz=null;ae.classList.remove("snapping");if(!a)return;
-  if(g.cols){let ch=false;if(g.axis!=="y"&&g.span&&(a.span||1)!==g.span){if(g.span!==1)a.span=g.span;else delete a.span;ch=true;}if(g.axis!=="x"){const h=Math.round(ae.offsetHeight);if(a.h!==h){a.h=h;ch=true;}}if(ch){save();renderAreas();}return;}
+  if(g.cols){if(g.axis!=="y"&&g.gm!=="stack"&&g.colW>0){const sp=Math.max(1,Math.min(g.cols,Math.round((ae.offsetWidth+18)/(g.colW+18))));if(Math.round(a.span||1)!==sp){if(sp>1)a.span=sp;else delete a.span;save();}}
+    if(g.axis!=="x"){const h=Math.round(ae.offsetHeight);if(a.h!==h){a.h=h;save();}}renderAreas();return;}
   const w=Math.round(ae.offsetWidth),h=Math.round(ae.offsetHeight);if(a.w!==w||a.h!==h){a.w=w;a.h=h;save();renderAreas();}});
 board.addEventListener("dragstart",e=>{
   const g=e.target.closest("[data-areagrip]");
@@ -1515,9 +1741,24 @@ board.addEventListener("dragstart",e=>{
   const l=e.target.closest(".link");if(!l)return;drag={area:l.dataset.area,id:l.dataset.id};l.classList.add("dragging");e.dataTransfer.effectAllowed="move";});
 board.addEventListener("dragend",()=>{document.querySelectorAll("#boardEl .dragging,#boardEl .over,#boardEl .bover,#boardEl .zover").forEach(x=>x.classList.remove("dragging","over","bover","zover"));drag=null;areaDrag=null;});
 board.addEventListener("dragover",e=>{
-  if(areaDrag){const ae=e.target.closest(".area[data-area-id]"),zn=e.target.closest(".zone[data-zone]");if(!ae&&!zn)return;e.preventDefault();document.querySelectorAll("#boardEl .bover,#boardEl .zover").forEach(x=>x.classList.remove("bover","zover"));(ae||zn).classList.add(ae?"bover":"zover");return;}
-  if(!drag)return;const a=e.target.closest(".area[data-area-id]");if(!a)return;e.preventDefault();document.querySelectorAll(".area.over").forEach(x=>x.classList.remove("over"));a.classList.add("over");});
+  if(areaDrag&&board.classList.contains("gm-magnet")){e.preventDefault();return;}
+  if(areaDrag){const ae=e.target.closest(".area[data-area-id]"),zn=e.target.closest(".acol")||e.target.closest(".zone[data-zone]");if(!ae&&!zn)return;e.preventDefault();document.querySelectorAll("#boardEl .bover,#boardEl .zover").forEach(x=>x.classList.remove("bover","zover"));(ae||zn).classList.add(ae?"bover":"zover");return;}
+  if(!drag){const a=e.target.closest(".area[data-area-id]"),t=e.dataTransfer&&[...e.dataTransfer.types];if(a&&t&&(t.includes("Files")||t.includes("text/uri-list")||t.includes("text/plain"))){e.preventDefault();document.querySelectorAll(".area.over").forEach(x=>x.classList.remove("over"));a.classList.add("over");}return;}
+  const a=e.target.closest(".area[data-area-id]");if(!a)return;e.preventDefault();document.querySelectorAll(".area.over").forEach(x=>x.classList.remove("over"));a.classList.add("over");});
+board.addEventListener("dragleave",e=>{if(!drag&&!areaDrag&&!board.contains(e.relatedTarget))document.querySelectorAll("#boardEl .area.over").forEach(x=>x.classList.remove("over"));});
 board.addEventListener("drop",e=>{
+  if(!drag&&!areaDrag&&e.dataTransfer){const ae=e.target.closest(".area[data-area-id]"),a=ae&&A(ae.dataset.areaId),dt=e.dataTransfer;
+    if(a&&a.type!=="text"&&(dt.files.length||dt.getData("text/uri-list")||dt.getData("text/plain"))){e.preventDefault();ae.classList.remove("over");
+      if(dt.files.length)addImages(a,[...dt.files]);else addAny(a,(dt.getData("text/uri-list")||"").split("\n").find(x=>x&&!x.startsWith("#"))||dt.getData("text/plain"));return;}}
+  if(areaDrag&&board.classList.contains("gm-magnet")){const m=A(areaDrag),el=board.querySelector('.area[data-area-id="'+areaDrag+'"]');areaDrag=null;if(m&&el){e.preventDefault();const r=board.getBoundingClientRect();magnetDrop(m,e.clientX-r.left-20,e.clientY-r.top-12,el.offsetWidth);}return;}
+  // sloupce: oblast padne do sloupce nad/pod oblast, na kterou se pustí, nebo na jeho konec
+  const col=areaDrag&&e.target.closest(".acol[data-col]"),cm=col&&A(areaDrag);
+  if(cm){e.preventDefault();const ae=e.target.closest(".area[data-area-id]");if(ae&&ae.dataset.areaId===cm.id){areaDrag=null;return;}
+    const zb=col.closest("[data-zone-body]");if(zb){cm.zone=zb.dataset.zoneBody;cm.zcol=+col.dataset.col;}else cm.col=+col.dataset.col;
+    const arr=state.board.areas;arr.splice(arr.indexOf(cm),1);let ti;
+    if(ae){ti=arr.findIndex(x=>x.id===ae.dataset.areaId);const r=ae.getBoundingClientRect();if(e.clientY>r.top+r.height/2)ti++;}
+    else{const ids=[...col.querySelectorAll(":scope > .area[data-area-id]")].map(x=>x.dataset.areaId).filter(id=>id!==cm.id);ti=ids.length?arr.findIndex(x=>x.id===ids[ids.length-1])+1:arr.length;}
+    arr.splice(ti,0,cm);areaDrag=null;save();render();return;}
   if(areaDrag&&zonesOn()){const zn=e.target.closest(".zone[data-zone]"),m=A(areaDrag);if(zn&&m){const ae=e.target.closest(".area[data-area-id]"),zb=zn.querySelector("[data-zone-body]");
       if(!ae||ae.dataset.areaId===areaDrag||zb.classList.contains("zfree")){e.preventDefault();const moved=m.zone!==zn.dataset.zone;m.zone=zn.dataset.zone;
         if(zb.classList.contains("zfree")){const r=zb.getBoundingClientRect();m.zx=Math.max(0,Math.round(e.clientX-r.left-20));m.zy=Math.max(0,Math.round(e.clientY-r.top-12));}
@@ -2076,7 +2317,7 @@ function areaMenuHtml(a,collapsed){
     ${item("toggle-area",collapsed?L.expandAreas:L.minAreas)}
     ${item("hide-area",L.hideArea)}
     ${item("rename-area",L.rename||"✎")}
-    ${item("toggle-type",L.optLinks+" / "+L.optText.split(" ")[0])}
+    ${a.type==="text"?item("toggle-type",L.optLinks+" / "+L.optText.split(" ")[0]):""}
     ${a.type!=="text"?item("lib-area-view",a.view==="cards"?lbT().viewList:lbT().viewCards):""}
     ${e2e?item("e2e-private",a.private?lkT().privOff:lkT().privOn):""}
     ${a.type!=="text"&&state.board.settings.sortUse!==false?item("look-manual",a.manualOrder?lookT().sortUseArea:lookT().sortManualArea):""}
@@ -3196,7 +3437,7 @@ let useTimer=null;
 function useScore(l){const d=(Date.now()-(l.used||0))/864e5;return (l.hits||0)/(1+d/14);}
 function useSorted(a){if(state.board.settings.sortUse===false||a.manualOrder||a.type==="text")return a.links;
   return a.links.map((l,i)=>[l,i]).sort((x,y)=>useScore(y[0])-useScore(x[0])||x[1]-y[1]).map(x=>x[0]);}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#boardEl a.lk-title,#boardEl a.lib-media");if(!a)return;const row=a.closest("[data-id][data-area]");if(!row)return;
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("#boardEl a.lk-title,#boardEl a.lib-media,#vwFocus a.lk-title,#vwFocus a.lib-media,#forgotEl a.lk-title,#forgotEl a.lib-media");if(!a)return;const row=a.closest("[data-id][data-area]");if(!row)return;
   const ar=A(row.dataset.area),l=ar&&ar.links.find(x=>x.id===row.dataset.id);if(!l)return;l.hits=(l.hits||0)+1;l.used=Date.now();clearTimeout(useTimer);useTimer=setTimeout(save,20000);},true);
 // úkoly: přesun za úchyt (myš i prst)
 let tdr=null;
