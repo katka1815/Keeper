@@ -199,10 +199,15 @@ To save links by sharing, set `"type":"link"` and put the shared link in `"url"`
   address never reaches the server. Watcher alerts via ntfy or e-mail then only say "match found", with no content. The
   backup is encrypted; only this app with your password opens it.
 - Quick task: the box above the board drops a task straight to the top of the list — type and hit **+**.
-- Areas: add, rename, move ◀ ▶.
+- Areas: add, rename, move ◀ ▶. A new area holds everything, there is no links/text choice:
+  **+ Add** has one field and works out what you typed (an address, even without https:// → link,
+  text with an address in it → link named by the rest, anything else → note). **🖼** next to it
+  uploads images, and you can also drop an image file, a link or text onto an area.
+- **Click an area's name** to open the whole area full screen as cards (Esc closes). Switch it off
+  under **▤ View → Extras**.
 - Links: drag on desktop, arrows ▲ ▼ on the phone.
 - New area: also from the **+ New area** button in the Links & reminders header.
-- Text areas: each item can also have an optional **description** (the 📝 button), just like links.
+- Text areas (older ones; new areas are mixed, and the ⋯ menu converts old ones): each item can also have an optional **description** (the 📝 button), just like links.
 - Goal blocks have three columns: Want to do -> Doing -> Done. Move an item with ▶ (to Doing) and ✓ (to Done), ◀ moves it back, and Doing items can have a note (📝) so you remember where each in-progress task stands.
 - Tasks can each have an optional deadline (📅) and a note (📝), and you can sort the task list by deadline with the button in the Tasks header.
 - Deadline blocks: a deadline is due at the end of its day (not the morning); click the ✎ next to the countdown to change/postpone it, or ✕ to remove it.
@@ -211,6 +216,14 @@ To save links by sharing, set `"type":"link"` and put the shared link in `"url"`
   **turn the scrollbar off** (expand everything), **unify the grid** (compact masonry layout,
   toggle off to revert), and **hide** an area (⊟) — it collapses to just its header and parks at
   the **top** or **side** (your choice in Settings); click it to bring it back. Collapse a single area with the ▾ caret, or use **Minimize areas** above the board to fold them all at once — expanding again restores each area to how it was.
+- **▤ View** (above the areas) opens a window with previews. **View:** Board (areas as usual),
+  Wall (all links as cards, areas as filter tags), Timeline (by date added), List (a table you sort
+  by clicking a header). **Areas on the board:** No grid, Rows, Columns (default: each area sits in
+  the column you drop it in, so two short areas can stack next to a long one; drag the handle
+  between columns to resize them), Columns + wide (an area can span columns), Magnetic (drop an
+  area anywhere, it snaps to a column and slides up). Number of columns 2–6. **Extras:** a strip
+  of three forgotten links (not opened for 30+ days) above the board, and click-to-open on area
+  names.
 - "Check all" runs a link check now; otherwise it runs as part of the daily cleanup at **06:00 in
   the time zone you set in Settings** (the Worker cron ticks hourly and fires the cleanup once 6 a.m.
   has passed there).
@@ -453,6 +466,15 @@ When creating you choose:
 You then *Copy* the link, send it via the system *Share…* sheet (Messenger, WhatsApp…) or by
 *Email*. For each existing share you can change validity (*Extend*) or revoke it (×). The link
 points to `…/s/<code>`.
+
+**One area by email, straight from its ⋯ menu:**
+- *✉ Email the contents* opens your mail app with the area's name as the subject and its items
+  (name, address, note) as the text. Nothing is stored anywhere. Images are only mentioned, and with
+  encryption on the text leaves readable, as an ordinary email. Very long areas may get cut off by
+  some mail apps.
+- *✉ Email a link* asks first, then creates a read-only share of that area valid for 7 days
+  (public link, no images) and opens your mail app with the link. You'll find it under Sharing,
+  where you can revoke it.
 
 > Concurrent edits: the app is not a live collaborative editor. Your page refreshes itself
 > when you return to the tab and roughly every 30 s, so your own saving doesn't overwrite the
@@ -775,9 +797,15 @@ Pro ukládání odkazů sdílením nastav `"type":"link"` a do `"url"` vlož sd�
   náhledy, aby se adresa na server nedostala ani tak. Upozornění hlídače přes ntfy nebo e-mail pak píše jen
   „našel shodu“, bez obsahu. Záloha je šifrovaná a otevře ji jen tahle appka s tvým heslem.
 - Rychlý úkol: políčko nad deskou hodí úkol rovnou na začátek seznamu — napiš a zmáčkni **+**.
-- Oblasti: přidat, přejmenovat, posouvat ◀ ▶.
+- Oblasti: přidat, přejmenovat, posouvat ◀ ▶. Nová oblast pojme všechno, nevybírá se, jestli je na
+  odkazy, nebo na text: **+ Přidat** má jedno pole a samo pozná, co do něj píšeš (adresa, i bez
+  https:// → odkaz, text s adresou uvnitř → odkaz se zbytkem jako názvem, cokoli jiného →
+  poznámka). **🖼** vedle něj nahraje obrázky a do oblasti jde přetáhnout i soubor s obrázkem,
+  odkaz nebo text.
+- **Klik na název oblasti** ji otevře celou přes obrazovku jako karty (Esc zavře). Vypnout jde
+  v **▤ Zobrazení → Doplňky**.
 - Odkazy: na počítači přetažením, na telefonu šipkami ▲ ▼.
-- Textové oblasti: každá položka může mít i nepovinný **popisek** (tlačítko 📝), stejně jako odkazy.
+- Textové oblasti (starší, nové se už nezakládají; v menu ⋯ jdou změnit na smíšené): každá položka může mít i nepovinný **popisek** (tlačítko 📝), stejně jako odkazy.
 - Bloky cílů mají tři sloupce: Chci zvládnout -> Probíhá -> Hotovo. Položku posuneš ▶ (do Probíhá) a ✓ (do Hotovo), ◀ vrátí zpět, a u položek v Probíhá lze přidat popisek (📝), ať víš, kde rozdělaný úkol je.
 - Úkoly můžou mít každý svůj nepovinný termín (📅) i popisek (📝), a seznam úkolů jde tlačítkem v hlavičce Úkolů seřadit podle termínu.
 - Bloky s termínem: termín platí do konce daného dne (ne od rána); ✎ vedle odpočtu termín změní/posune, ✕ ho zruší.
@@ -786,6 +814,14 @@ Pro ukládání odkazů sdílením nastav `"type":"link"` a do `"url"` vlož sd�
   **vypnout scroll bar** (vše se rozbalí), **sjednotit mřížku** (kompaktní masonry rozložení,
   vypnutím se vrátí zpět) a oblast **schovat** (⊟) — zabalí se jen na nadpis a odloží se
   **nahoru** nebo **na bok** (dle Nastavení); kliknutím ji zase vrátíš. Jednotlivou oblast sbalíš šipkou ▾, nebo tlačítkem **Sbalit oblasti** nad deskou složíš všechny naráz — po rozbalení se každá vrátí do stavu, v jakém byla.
+- **▤ Zobrazení** (nad oblastmi) otevře okno s náhledy. **Pohled:** Deska (oblasti jako dosud),
+  Nástěnka (všechny odkazy jako karty, oblasti jako štítky k filtrování), Časová osa (podle data
+  přidání), Seznam (tabulka, řadí se klikem na hlavičku). **Oblasti na desce:** Bez mřížky, Řádky,
+  Sloupce (výchozí: oblast leží ve sloupci, kam ji pustíš, takže vedle dlouhé můžou být dvě krátké
+  pod sebou; šířku sloupců měníš úchytem mezi nimi), Sloupce + široké (oblast může být přes víc
+  sloupců), Magnetická (oblast pustíš kamkoli, přichytí se ke sloupci a dojede nahoru). Počet
+  sloupců 2–6. **Doplňky:** pruh tří zapomenutých odkazů (neotevřených přes 30 dní) nad deskou
+  a otevření oblasti klikem na název.
 - „Zkontrolovat vše" spustí kontrolu hned; jinak proběhne sama v rámci denního úklidu v **6:00 podle
   časového pásma z Nastavení** (cron Workeru tiká každé hodinu a úklid spustí, jakmile je tam po šesté).
 
@@ -1022,6 +1058,15 @@ Při vytváření vybíráš:
 Hotový odkaz pak rovnou *zkopíruješ*, pošleš přes systémové *Sdílet…* (Messenger, WhatsApp…)
 nebo *E-mailem*. U každého existujícího sdílení můžeš kdykoli změnit platnost (*Prodloužit*)
 nebo ho úplně zrušit (×). Odkaz vede na `…/s/<kód>`.
+
+**Jedna oblast e-mailem, rovnou z jejího menu ⋯:**
+- *✉ Poslat obsah e-mailem* otevře poštu s názvem oblasti v předmětu a s položkami (název, adresa,
+  poznámka) v textu. Nic se nikam neukládá. Obrázky jsou jen zmíněné a při zapnutém šifrování
+  odejde text čitelně jako obyčejný e-mail. Hodně dlouhou oblast můžou některé poštovní programy
+  useknout.
+- *✉ Poslat odkaz e-mailem* se nejdřív zeptá, pak vytvoří sdílení oblasti jen ke čtení na 7 dní
+  (veřejné přes odkaz, bez obrázků) a otevře poštu s odkazem. Najdeš ho v panelu Sdílení, kde ho jde
+  zrušit.
 
 > Souběh úprav: appka není živý kolaborativní editor. Tvoje stránka se sama občerství při návratu
 > do okna a zhruba každých 30 s, aby ti vlastní ukládání nepřepsalo změny od druhého. Když oba
